@@ -27,8 +27,22 @@ jobs:
           if [ ${#zips[@]} -eq 0 ]; then echo "::notice::tidak ada file .zip"; exit 0; fi
           for z in "${zips[@]}"; do
             echo "mengekstrak: $z"
+            tmp=$(mktemp -d)
+            unzip -q -o "./$z" -d "$tmp"
+            rm -rf -- "$tmp/__MACOSX"
+            # jika isi zip hanya satu folder pembungkus, ambil isinya saja
+            src="$tmp"
+            isi=("$tmp"/* "$tmp"/.[!.]*)
+            if [ ${#isi[@]} -eq 1 ] && [ -d "${isi[0]}" ]; then
+              case "${isi[0]##*/}" in
+                src|native|app|sdk|tools|config|gradle|.github) ;;
+                *) src="${isi[0]}" ;;
+              esac
+            fi
             # .github dilewati: token workflow tidak boleh mengubah workflow
-            unzip -q -o "./$z" -x '.github/*'
+            rm -rf -- "$src/.github"
+            cp -a "$src/." .
+            rm -rf -- "$tmp"
             rm -- "$z"
           done
           if [ -f HAPUS.txt ]; then
