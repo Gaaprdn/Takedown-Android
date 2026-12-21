@@ -1,5 +1,4 @@
-// FIFA Street 2, tahap 1: log film (hook).
-// Kode game lain dibuang; fungsi kosong supaya pemanggilnya tetap bisa dikompilasi.
+// Burnout 3, stub (Tahap 0): kode port game lain dibuang, fungsi kosong supaya pemanggilnya tetap bisa dikompilasi.
 #include <cstdint>
 #include "cpu/x86_context.h"
 

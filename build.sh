@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Linux build: build.sh [debug]  (debug: the release build's optimisation with the info lines in the log)
 # The same steps as build.bat, all on Linux: the recompiler, default.xbe (from an ISO if need be), the symbols, the
-# recompiled code in generated/game, then the game as out/build/linux/street2.
+# recompiled code in generated/game, then the game as out/build/linux/burnout3.
 set -e
-GAME_TITLE="Street2"
+GAME_TITLE="Burnout3"
 GAME_XBE=default.xbe
 cd "$(dirname "$0")"
 OUT=out/build/linux
@@ -80,7 +80,7 @@ cmake --build "$OUT" --target main || fail "Read the last message above."
 
 echo
 echo "  $GAME_TITLE for Linux built."
-echo "  $OUT/street2"
+echo "  $OUT/burnout3"
 echo
 echo "  The game is found in assets (its files or the .iso) beside the executable or in any folder above it."
 echo "  Settings, saves (hdd), logs and the shader cache are written beside the executable."

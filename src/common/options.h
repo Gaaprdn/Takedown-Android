@@ -35,7 +35,7 @@ inline bool KnownLanguage(const std::string& code) {
 inline constexpr uint32_t kQualityLow = 0, kQualityMedium = 1, kQualityFull = 2, kQualityHigh = 3, kQualityUltra = 4, kQualityMax = 5, kQualityCustom = 6;
 
 struct Options {
-    // FPS OVERLAY (settings, GRAPHICS; 0.2.0.devbug18, OFF added in devbug20): 0 FIFA STREET (the picture panel, the old FPS COUNTER),
+    // FPS OVERLAY (settings, GRAPHICS; 0.2.0.devbug18, OFF added in devbug20): 0 STREET2 plate (the picture panel, the old FPS COUNTER),
     // 1 SIMPLE (one line at top centre: *60 - Cpu 70% - Gpu 70% - 47deg, the numbers coloured), 2 OFF (the default, as the old counter was)
     uint32_t fps_overlay = 2;
     uint32_t aspect_ratio = 133;  // the frame's shape in hundredths (133 is 4:3), 0 the whole screen; common/aspect.h
@@ -170,17 +170,17 @@ void WidenAspect();         // src/game/game.cpp: game thread, at each present
 void ApplyCheats();            // src/game/game.cpp: game thread, at each present
 bool InMatch();   // src/game/match_state.cpp, any thread: a match is loaded (the touch controls' match look)
 bool InMatchFile();  // src/game/match_state.cpp (0.2.9): the match file flag alone
-bool MatchRenderTweaks();  // src/game/match_state.cpp (0.2.9): the NBA-derived render tweaks (cut targets, reflections, HUD phase); false for FIFA Street 2 until measured
+bool MatchRenderTweaks();  // src/game/match_state.cpp (0.2.9): the NBA-derived render tweaks (cut targets, reflections, HUD phase); false for Burnout 3 until measured
 bool ReplayHudUp();  // src/game/possession_log.cpp, any thread: the REPLAY hud (rewind X, return A) is up
 void PollPossession();  // src/game/possession_log.cpp, any thread: baca siapa pegang bola (MATCH BUTTONS AUTO)
-bool GamebreakerReady();  // src/game/possession_log.cpp, any thread (0.2.8): meter Gamebreaker tim pengguna penuh; sementara false (alamat FIFA Street 2 belum terukur)
+bool GamebreakerReady();  // src/game/possession_log.cpp, any thread (0.2.8): meter Gamebreaker tim pengguna penuh; sementara false (belum ada alamat Burnout 3)
 bool MatchPaused();  // src/game/possession_log.cpp, any thread (0.6.23): the pause menu is taken to be up (Start in play, movement state silent since)
 void PauseObservePad(bool a_down, bool b_down, bool up_down, bool down_down);  // src/game/possession_log.cpp (0.6.29)
 int PauseDepth();  // src/game/possession_log.cpp (0.6.30)
 void PauseNoteStart();  // src/game/scene_state.cpp: a Start edge in a match
 bool PlayActive();  // src/game/possession_log.cpp, any thread: the player's movement state ran a moment ago (play, not a trick scene or a replay)
 // the front end's scene (src/game/scene_state.cpp), what the touch controls fit: Off = none of them (a match, where MATCH
-// BUTTONS rules); Clean = EA logo, FIFA licence screen, boot (the gear alone); Skip = a film plays (A); Start = PRESS START
+// BUTTONS rules); Clean = EA logo, licence screen, boot (the gear alone); Skip = a film plays (A); Start = PRESS START
 // (Start); Menu = the main menu (dpad only since 0.6.20); Sub = a submenu (dpad only since 0.6.20)
 enum class Scene : uint8_t { Off, Clean, Skip, Start, Menu, Sub };
 bool TitleMaybeStuck();  // src/game/scene_state.cpp (0.6.31)

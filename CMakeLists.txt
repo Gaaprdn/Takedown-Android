@@ -1,10 +1,10 @@
-# FIFA Street 2 (original Xbox), statically recompiled, as an Android library: libmain.so, loaded by SDL's
-# activity; or on Linux as an executable, street2. The x86 code is recompiled first (build.bat, build.sh): this build
+# Burnout 3: Takedown (original Xbox), statically recompiled, as an Android library: libmain.so, loaded by SDL's
+# activity; or on Linux as an executable, burnout3. The x86 code is recompiled first (build.bat, build.sh): this build
 # takes generated/game as it is, with the SDK's portable runtime, the game's sources in src and the host in native
 # (Android's, main_linux.cpp in place of main.cpp on Linux).
 
 cmake_minimum_required(VERSION 3.22)
-project(street2_android LANGUAGES C CXX)
+project(burnout3_android LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -121,7 +121,7 @@ if(ANDROID)
     add_library(main SHARED ${ALL_SOURCES})
 else()
     add_executable(main ${ALL_SOURCES})
-    set_target_properties(main PROPERTIES OUTPUT_NAME street2)
+    set_target_properties(main PROPERTIES OUTPUT_NAME burnout3)
 endif()
 # compat/ for the SDK's x86 header on ARM (an x86 host has its own), the SDK harness's for the Winsock and DXGI names
 # its portable runtime uses

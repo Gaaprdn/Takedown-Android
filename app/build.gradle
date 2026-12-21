@@ -20,7 +20,7 @@ preBuild.dependsOn "fetchSDL"
 // Nama beta (beta-<sha>) sengaja tidak dipakai sebagai versionName Android.
 def versionHeader = file("../src/common/version.h").text
 def appVersion = (versionHeader =~ /APP_VERSION\s+"(\d+\.\d+\.\d+)"/)[0][1]
-// Build devbug (APP_VERSION_SUFFIX ".devbug<N>" di version.h): TIDAK BOLEH dirilis ke repo publik PrdnID/FS2-Android.
+// Build devbug (APP_VERSION_SUFFIX ".devbug<N>" di version.h): TIDAK BOLEH dirilis ke repo publik PrdnID/Burnout3-Android.
 // Akhiran kosong = build biasa.
 def versionSuffix = (versionHeader =~ /APP_VERSION_SUFFIX\s+"(\.[A-Za-z0-9]+)"/).with { it.find() ? it.group(1) : "" }
 def isDevbug = versionSuffix ==~ /\.devbug\d*/
@@ -33,17 +33,17 @@ def defaultGithubRepo = ""
 // Pagar devbug: workflow rilis publik selalu memberi -PgithubRepo (dan -PversionName dari tag). Build devbug yang
 // menerimanya berarti sedang dikirim ke jalur rilis publik, jadi dihentikan di sini.
 if (isDevbug && (githubRepo.trim() || passedName)) {
-    throw new GradleException("Build 0.2.0${versionSuffix} TIDAK BOLEH dirilis ke repo publik (PrdnID/FS2-Android): " +
+    throw new GradleException("Build ${appVersion}${versionSuffix} TIDAK BOLEH dirilis ke repo publik (PrdnID/Burnout3-Android): " +
             "jangan beri -PgithubRepo atau -PversionName. Lihat ATURAN_AI.md, 'Aturan versi devbug'.")
 }
 def finalName = isDevbug ? appVersion + versionSuffix : ((passedName ==~ /\d+\.\d+\.\d+/) ? passedName : appVersion)
 android {
-    namespace "Recomp.PrdnID.FifaStreet2"
+    namespace "Recomp.PrdnID.Burnout3"
     compileSdk 34
     ndkVersion "28.2.13676358"
 
     defaultConfig {
-        applicationId "Recomp.PrdnID.FifaStreet2"
+        applicationId "Recomp.PrdnID.Burnout3"
         minSdk 29
         targetSdk 34
         // versionCode harus tetap naik antar build agar APK baru bisa menimpa yang lama (Android menolak versionCode yang lebih kecil).

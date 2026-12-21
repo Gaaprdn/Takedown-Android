@@ -282,7 +282,7 @@ Target Resolve(const std::string& xbox_path, uint32_t root_handle) {
     for (auto& part : parts)
         if (part.find(':') != std::string::npos) return {};
     if (best->first == kCdRom) {
-        // the disc's file over which the player's mods lay their own (PrdnID/Street2/mods)
+        // the disc's file over which the player's mods lay their own (PrdnID/Burnout3/mods)
         if (!g_disc_overlay.empty()) {
             std::error_code ec;
             fs::path over = MatchCase(g_disc_overlay, parts);

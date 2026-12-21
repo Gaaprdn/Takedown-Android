@@ -12,12 +12,9 @@ WAJIB = ['D3DDevice_BeginPush', 'D3DDevice_EndPush', 'D3DDevice_SetPalette',
          'CDirectSoundStream_Process', 'CDirectSoundStream_Release',
          'CDirectSoundStream_GetStatus', 'CDirectSoundStream_Flush',
          'D3D_pDevice']
-# FIFA Street 2: visibility test ADA di image (0x28FF70, 0x290010, 0x28F0A0; dipanggil game di 0x192E59/0x192E7E/0x192EAE), jadi WAJIB.
+# Burnout 3: BELUM ada pengukuran (Tahap 1). Daftar fungsi yang boleh absen diisi setelah xbe_symbols dijalankan dan
+# tiap fungsi yang bernilai 0 diperiksa di XBE Burnout 3 (jangan menyalin daftar dari game lain).
 DIKETAHUI_ABSEN = []
-# DSOUND: id 0xB0056, 0xB007F, 0xB007C, 0xB008C tidak ada di tabel .XTLID default.xbe FIFA Street 2 (terukur 2026-12-18);
-# CDirectSoundStream_SetVolume/_Pause BELUM diperiksa di XBE ini (dugaan: sama dengan NBA).
-DIKETAHUI_ABSEN += ['IDirectSoundBuffer_Lock', 'IDirectSoundBuffer_Unlock', 'IDirectSoundBuffer_SetVolume',
-                    'CDirectSoundStream_SetVolume', 'CDirectSoundStream_Pause']
 val, sec = {}, None
 for l in open(sys.argv[1], encoding='utf8'):
     m = re.match(r'\s*\[(\w+)\]\s*$', l)

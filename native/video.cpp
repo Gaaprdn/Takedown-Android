@@ -1,6 +1,6 @@
 // A replay or cinematic mode saved as a video (src/common/video.h). The frames come as BGRA from the renderer, are made
 // NV12 and given to the phone's H.264 encoder (NDK MediaCodec) on a thread of their own, and its output is written into
-// an MP4 (MediaMuxer) in Movies/Street2, which the media scanner is then told of so the gallery shows it.
+// an MP4 (MediaMuxer) in Movies/Burnout3, which the media scanner is then told of so the gallery shows it.
 //
 // A replay plays at a fixed 1/30 s a frame while it is saved, so frame n is at n / fps whatever the game's own frame
 // rate. The sound under it (the race's, recorded by replay.cpp) is made AAC whole, and its packets written as the
@@ -536,7 +536,7 @@ bool Begin(uint32_t w, uint32_t h, uint32_t fps, bool live, const char* prefix) 
     g_live = live;
     g_count = 0;
     g_due = 0;
-    g_path = NewFile("/storage/emulated/0/Movies/Street2", prefix, ".mp4");
+    g_path = NewFile("/storage/emulated/0/Movies/Burnout3", prefix, ".mp4");
     g_fd = open(g_path.c_str(), O_CREAT | O_TRUNC | O_RDWR, 0644);
     if (g_fd < 0) {
         LOGR("video: cannot write %s", g_path.c_str());
@@ -671,7 +671,7 @@ bool WritePng(const std::filesystem::path& path, const std::vector<uint8_t>& bgr
 
 std::filesystem::path PhotoDir() {
 #ifdef __ANDROID__
-    return "/storage/emulated/0/Pictures/Street2";
+    return "/storage/emulated/0/Pictures/Burnout3";
 #else
     return app::ExeDir() / "screenshots";
 #endif
@@ -798,7 +798,7 @@ void Photo(const uint8_t* bgra, uint32_t w, uint32_t h) {
     std::vector<uint8_t> copy(bgra, bgra + size_t(w) * h * 4);
     // detached: one at a time (the state), and a thread object left joinable at the app's end would abort it
     std::thread([copy = std::move(copy), w, h] {
-        std::filesystem::path p = NewFile(PhotoDir(), "Street2", ".png");
+        std::filesystem::path p = NewFile(PhotoDir(), "Burnout3", ".png");
         bool ok = WritePng(p, copy, w, h);
         std::string result = ok ? p.string() : std::string("!");
         if (ok) {

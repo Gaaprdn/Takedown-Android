@@ -1,0 +1,19 @@
+# file game milik pengguna dan turunannya
+assets/default.xbe
+assets/*.iso
+iso/
+generated/
+out/
+recomp.log
+build.log
+error.txt
+# build
+.gradle/
+build/
+app/build/
+app/.cxx/
+local.properties
+third_party/
+*.jks
+*.keystore
+default.xbe

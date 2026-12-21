@@ -81,15 +81,15 @@ const std::string& BootLanguage() {
 }  // namespace game
 
 const app::GameInfo app::kGame = {
-    .title = L"Street2",
-    .short_title = L"Street2",
-    .name = L"Street2",
-    .log = "street2",
-    .settings = "street2.toml",
+    .title = L"Burnout 3",
+    .short_title = L"Burnout 3",
+    .name = L"Burnout 3",
+    .log = "burnout3",
+    .settings = "burnout3.toml",
     .splash = nullptr,
-    .missing = L"Put the game in the PrdnID/Street2 folder on the phone's storage: its disc image (.iso), or default.xbe "
+    .missing = L"Put the game in the PrdnID/Burnout3 folder on the phone's storage: its disc image (.iso), or default.xbe "
                L"with the disc's data folder beside it.",
-    .images = {{"default.xbe", "Street2"}},
+    .images = {{"default.xbe", "Burnout 3"}},
     .options = {{"fps_overlay", nullptr, &game::Opt().fps_overlay},
                 {"graphics_quality", nullptr, &game::Opt().graphics_quality},
                 {"gfx_bloom", &game::Opt().gfx_bloom, nullptr},
@@ -110,7 +110,7 @@ const app::GameInfo app::kGame = {
                 {"cheat_drag_shift", &game::Opt().cheat_drag_shift, nullptr},
                 {"cheat_no_traffic", &game::Opt().cheat_no_traffic, nullptr},
                 {"skip_movies", &game::Opt().skip_movies, nullptr},
-                // 0.2.1: hud_log is not read from street2.toml (it stays off). 0.2.6: gpu_log and perf_log come back, but only
+                // 0.2.1: hud_log is not read from burnout3.toml (it stays off). 0.2.6: gpu_log and perf_log come back, but only
                 // count while dev_mode is on (10 taps on "N Yoga P" in CREDITS); see GpuLogOn()/PerfLogOn() in options.h
                 {"dev_mode", &game::Opt().dev_mode, nullptr},
                 {"gpu_log", &game::Opt().gpu_log, nullptr},

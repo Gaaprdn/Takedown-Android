@@ -3774,7 +3774,7 @@ struct FxStat {
 
 std::vector<int> ReadCutSigs() {
     std::vector<int> v;
-    std::FILE* f = std::fopen("/storage/emulated/0/PrdnID/Street2/logs/cut_sig", "rb");
+    std::FILE* f = std::fopen("/storage/emulated/0/PrdnID/Burnout3/logs/cut_sig", "rb");
     if (!f) f = std::fopen("logs/cut_sig", "rb");
     if (!f) return v;
     char line[256];
@@ -3829,7 +3829,7 @@ int HudPhase() {
     // [devbug13] the phase experiment (depth/shader/blend off) found nothing (user: no text in any phase) and its artefacts
     // (opaque boxes) mislead screenshots: phase 0 always, unless the empty file logs/hud_phase exists.
     static const bool cycle = [] {
-        std::FILE* f = std::fopen("/storage/emulated/0/PrdnID/Street2/logs/hud_phase", "rb");
+        std::FILE* f = std::fopen("/storage/emulated/0/PrdnID/Burnout3/logs/hud_phase", "rb");
         if (!f) f = std::fopen("logs/hud_phase", "rb");
         if (f) std::fclose(f);
         return f != nullptr;

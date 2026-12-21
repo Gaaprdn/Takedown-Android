@@ -1,4 +1,4 @@
-// The options menu's update check: on Android Street2Activity asks GitHub and shows the answer in a dialog of its
+// The options menu's update check: on Android Burnout3Activity asks GitHub and shows the answer in a dialog of its
 // own; a PC build is built from source, so the releases page opens in the browser
 #ifdef __ANDROID__
 #include <jni.h>
@@ -99,8 +99,8 @@ void Vibrate(int, int) {}
 }  // namespace host
 
 #ifdef __ANDROID__
-// Street2Activity: the player answered the message (1 = the first button)
-extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_FifaStreet2_Street2Activity_nativeMessageAnswered(JNIEnv*, jclass,
+// Burnout3Activity: the player answered the message (1 = the first button)
+extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_Burnout3_Burnout3Activity_nativeMessageAnswered(JNIEnv*, jclass,
                                                                                                          jboolean yes) {
     host::SetAnswer(yes ? 1 : 0);
 }

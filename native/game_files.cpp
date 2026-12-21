@@ -1,4 +1,4 @@
-// The game on Android: its files or a disc image (.iso) in the PrdnID/Street2 folder on the phone's storage or on an SD
+// The game on Android: its files or a disc image (.iso) in the PrdnID/Burnout3 folder on the phone's storage or on an SD
 // card (all files access granted) or in the app's own assets folder. On Linux: in an assets or iso folder beside the
 // executable or in any folder above it (the build output is under the repo, whose assets the build took the xbe from).
 // The xbe must be the one this build was recompiled from: the disc's USA and Europe releases share it.
@@ -34,7 +34,7 @@ namespace fs = std::filesystem;
 using host::kShared;
 constexpr const char* kVolumes = "/storage";
 
-// the PrdnID/Street2 folders Street2Activity has from Android's storage volumes, which some phones don't show in
+// the PrdnID/Burnout3 folders Burnout3Activity has from Android's storage volumes, which some phones don't show in
 // /storage
 std::vector<fs::path> ActivityCardFolders() {
     std::vector<fs::path> out;
@@ -64,7 +64,7 @@ std::vector<fs::path> ActivityCardFolders() {
     return out;
 }
 
-// the PrdnID/Street2 folder on each SD card or USB stick Android has mounted, /storage/<volume id>/PrdnID/Street2; all
+// the PrdnID/Burnout3 folder on each SD card or USB stick Android has mounted, /storage/<volume id>/PrdnID/Burnout3; all
 // files access reads them as it does the phone's own storage
 std::vector<fs::path> RemovableFolders() {
     std::vector<fs::path> out = ActivityCardFolders();
@@ -73,7 +73,7 @@ std::vector<fs::path> RemovableFolders() {
     for (auto& e : fs::directory_iterator(kVolumes, ec)) {
         std::string name = e.path().filename().string();
         if (name == "emulated" || name == "self" || !e.is_directory(dir_ec)) continue;
-        out.push_back(e.path() / "PrdnID" / "Street2");
+        out.push_back(e.path() / "PrdnID" / "Burnout3");
     }
     static bool logged = false;
     if (ec && !logged) {
@@ -113,14 +113,18 @@ std::vector<fs::path> AssetFolders() {
 }
 #endif
 
-// the disc's data folder, in any case: a copy off a FAT card may be lower case. TERUKUR (roadmap tahap 0, daftar isi disc FIFA Street 2
-// dari pengguna 2026-12-18): the disc root holds only default.xbe and the folder data/ (aptanims, audio, database, hud, movies, stadium).
+// the disc's content beside a loose default.xbe: the disc's layout for Burnout 3 is NOT measured yet (roadmap Tahap 0/2), so instead of
+// naming a folder (the previous game's disc had only data/), any folder beside the xbe counts.
+// A loose default.xbe alone would boot with no data and crash. Tighten this to the real layout once a disc listing is measured.
 bool HasGameData(const fs::path& dir) {
     std::error_code ec;
     for (auto& e : fs::directory_iterator(dir, ec)) {
         std::string name = e.path().filename().string();
         std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return char(std::toupper(c)); });
-        if (name == "DATA" && e.is_directory(ec)) return true;
+        if (name.empty() || name[0] == '.') continue;
+        if (name == "DEFAULT.XBE") continue;
+        if (name.size() > 4 && name.compare(name.size() - 4, 4, ".ISO") == 0) continue;
+        if (e.is_directory(ec)) return true;
     }
     return false;
 }

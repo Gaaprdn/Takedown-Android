@@ -37,12 +37,12 @@
 
     <!-- where the game goes -->
     <string name="storage_access">Akses penyimpanan</string>
-    <string name="storage_text">Street2 membaca game dari folder PrdnID/Street2 di penyimpanan HP kamu dan menyimpan save, log, serta laporan crash di sana. Game tidak bisa dimulai tanpa akses ini:\n\n%1$s\n\n%2$s</string>
+    <string name="storage_text">Burnout3 membaca game dari folder PrdnID/Burnout3 di penyimpanan HP kamu dan menyimpan save, log, serta laporan crash di sana. Game tidak bisa dimulai tanpa akses ini:\n\n%1$s\n\n%2$s</string>
     <string name="storage_all_files">Ketuk Izinkan akses, aktifkan \"Izinkan akses untuk mengelola semua file\", lalu kembali.</string>
     <string name="storage_permission">Ketuk Izinkan akses, lalu izinkan penyimpanan.</string>
     <string name="allow_access">Izinkan akses</string>
     <string name="game_files">File game</string>
-    <string name="game_files_text">Salin game ke folder PrdnID/Street2 di penyimpanan HP kamu:\n\n%1$s\n\natau ke folder PrdnID/Street2 di bagian paling atas kartu SD.\n\nBisa disc image-nya (.iso), atau default.xbe beserta folder-foldernya. Game langsung dimulai begitu file-nya ada di sana.\n\nAtau impor disc image dari folder Download, cloud drive, atau flashdisk USB.</string>
+    <string name="game_files_text">Salin game ke folder PrdnID/Burnout3 di penyimpanan HP kamu:\n\n%1$s\n\natau ke folder PrdnID/Burnout3 di bagian paling atas kartu SD.\n\nBisa disc image-nya (.iso), atau default.xbe beserta folder-foldernya. Game langsung dimulai begitu file-nya ada di sana.\n\nAtau impor disc image dari folder Download, cloud drive, atau flashdisk USB.</string>
 
     <string name="storage_intro">Game, save, dan log ada di folder ini:</string>
     <string name="copy_path">Salin</string>
@@ -69,15 +69,15 @@
     <string name="import_failed">Impor gagal</string>
 
     <!-- add-on cars -->
-    <string name="game_files_intro">Taruh game (.iso, atau default.xbe beserta foldernya) di folder ini, atau di PrdnID/Street2 pada kartu SD:</string>
+    <string name="game_files_intro">Taruh game (.iso, atau default.xbe beserta foldernya) di folder ini, atau di PrdnID/Burnout3 pada kartu SD:</string>
     <string name="game_files_tail">Game langsung mulai begitu file-nya ada. Atau ketuk Impor game untuk memilih file .iso.</string>
 
-    <!-- layar awal (StreetScreen, 0.2.8) -->
+    <!-- layar awal (GameScreen, 0.2.8) -->
     <string name="btn_github">GitHub</string>
     <string name="btn_donate">Donasi</string>
     <string name="btn_continue">Lanjut</string>
-    <string name="start_title" translatable="false">FIFA STREET 2 (USA)</string>
-    <string name="start_text">Recomp tidak resmi oleh Prdn. Team. Tidak berafiliasi dengan EA atau FIFA. Gunakan disc game resmi milikmu sendiri. Aplikasi ini tidak menyertakan file game.</string>
+    <string name="start_title" translatable="false">BURNOUT 3: TAKEDOWN (USA)</string>
+    <string name="start_text">Recomp tidak resmi oleh Prdn. Team. Tidak berafiliasi dengan EA, Criterion, atau Acclaim. Gunakan disc game resmi milikmu sendiri. Aplikasi ini tidak menyertakan file game.</string>
     <string name="start_no_game">Letakkan file game (Region) di folder ini, lalu kembali ke sini. Atau ketuk Impor Game untuk memilih disc image (.iso).</string>
     <string name="update_banner_title">UPDATE TERSEDIA — %1$s</string>
     <string name="update_banner_sub">Update performa dan perbaikan bug.</string>

@@ -4,8 +4,8 @@
 #include <vector>
 
 // A replay or cinematic mode saved as a video (src/game/replay.cpp and cinematic.cpp ask, native/vulkan.cpp hands the
-// frames, native/video.cpp encodes): H.264 in an MP4 in the phone's Movies/Street2, shown in its gallery. A PC
-// build has none. And cinematic mode's photos: a PNG of the next frame, in Pictures/Street2 (beside the executable,
+// frames, native/video.cpp encodes): H.264 in an MP4 in the phone's Movies/Burnout3, shown in its gallery. A PC
+// build has none. And cinematic mode's photos: a PNG of the next frame, in Pictures/Burnout3 (beside the executable,
 // screenshots/, on a PC)
 namespace video {
 

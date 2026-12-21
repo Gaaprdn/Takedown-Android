@@ -15,14 +15,14 @@ struct Pad;
 namespace host {
 
 // the shared storage's folder for the game, readable and writable with all files access (game_files.cpp)
-inline constexpr const char* kShared = "/storage/emulated/0/PrdnID/Street2";
+inline constexpr const char* kShared = "/storage/emulated/0/PrdnID/Burnout3";
 
 SDL_Window* Window();
 // the app is in front with a window to draw to; the renderer and the game wait while it is not
 bool Foreground();
 // devbug42: the hang watchdog (main.cpp) tells the activity the game is stuck / running again (it offers a bug report)
 void GameStuck(bool stuck);
-// 0.2.8: a message in the app's one look (StreetScreen) from the game's thread, blocking until it is answered. yes/no are the
+// 0.2.8: a message in the app's one look (GameScreen) from the game's thread, blocking until it is answered. yes/no are the
 // button labels; no empty = one button (always true). Returns true for the first (yes) button. Android only
 void SetAnswer(int answer);  // JNI only
 bool Message(const std::string& title, const std::string& text, const std::string& yes, const std::string& no);

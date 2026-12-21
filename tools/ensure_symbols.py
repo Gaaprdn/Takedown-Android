@@ -1,28 +1,13 @@
 # ensure_symbols.py <game.toml> <host_symbols.txt>
 # Kode host memakai SYM(Nama) untuk nama-nama di [symbols] dan [data]. xbe_symbols hanya menulis nama yang ada di
-# database SDK; nama yang ditambahkan tangan untuk game ini (D3DDevice_Reset, SetPalette, BeginPush, ...) tidak
-# ada di XBE baru. Skrip ini menambahkan nama yang hilang dengan nilai 0 ("tidak ada di image") supaya kode host
+# database SDK; nama yang ditambahkan tangan untuk game lain (D3DDevice_Reset, SetPalette, BeginPush, ...) bisa
+# tidak ada di XBE baru. Skrip ini menambahkan nama yang hilang dengan nilai 0 ("tidak ada di image") supaya kode host
 # tetap bisa dikompilasi. Nilai 0 berarti fungsi itu tidak dikenali dan harus dicari tangan untuk game ini.
 import re, sys
-# alamat yang dicari tangan di default.xbe FIFA Street 2 (nilai 0 = tidak ada)
-OVERRIDES = {
-    # Alamat default.xbe FIFA Street 2 (SHA-1 9c59ced6...), TERUKUR 2026-12-18 (tahap 4, versi 0.1.1) dengan tools/xbe_tool.py.
-    # D3D__pDevice = [0x29E968] (124 xref; pola EndPush `mov eax,[esp+4]; mov ecx,[pDevice]; mov [ecx],eax; ret 4`).
-    'D3DDevice_BeginPush': '0x2932F0',  # (Count) ret 4: mov ecx,[pDevice]; push 0; call 0x299BC0 (flush state); Count+1; jmp 0x2937C0
-    'D3DDevice_EndPush': '0x293310',  # (pEnd) ret 4: mov [pDevice], pEnd
-    'D3DDevice_SetPalette': '0x28FE20',  # (Stage, pPalette) ret 8: tabel di [CDevice+Stage*4+0xF98]
-    'D3DDevice_IsBusy': '0x28FF40',  # () : bandingkan [reg+0x3240] dengan [reg+0x3244], lalu tes [reg+0x400700]; dipanggil di loop tunggu 0x295580
-    'D3DDevice_BeginVisibilityTest': '0x28FF70',  # () : tulis 0x817C8 (1,1); dipanggil game di 0x192E59
-    'D3DDevice_EndVisibilityTest': '0x290010',  # (Index) ret 4: tulis 0x817CC; dipanggil game di 0x192E7E
-    'D3DDevice_GetVisibilityTestResult': '0x28F0A0',  # (Index, pResult, pTimeStamp) ret 0xC, 0x88760828 bila belum siap; dipanggil game di 0x192EAE
-    # DUGAAN kuat: Direct3D_CreateDevice (fungsi 0x295190) menyimpan 0x2A1000 ke [CDevice+0x794] di 0x29558B; jarak dari BeginPush
-    # (+0x229B) sama persis dengan port NBA (BeginPush 0x356EB0, simpan di 0x35914B). 0x2A1000 ada di bss seksi D3D.
-    'D3D_FvfShader': '0x2A1000',
-    # DSOUND dari tabel .XTLID (pasangan id, alamat): id 0xB0067 -> 0x285D8F, id 0xB0057 -> 0x285E43; thunk `this -= 0x1C`, ret 8,
-    # jarak 0xB4 sama dengan port NBA. Pemanggil SetEG 0x23C130; Pause 0x23C90A, 0x23CD33, 0x23CD90.
-    'IDirectSoundBuffer_SetEG': '0x285D8F',
-    'IDirectSoundBuffer_Pause': '0x285E43',
-}
+# alamat yang dicari tangan di default.xbe Burnout 3 (nilai 0 = tidak ada).
+# KOSONG sengaja (Tahap 0): alamat game lain tidak berlaku. Isi hanya dengan alamat yang TERUKUR di XBE Burnout 3
+# (SHA-1 2b25b18c759f72386917b711291cf2fb79da5d5c), mis. 'D3DDevice_BeginPush': '0x......', beserta bukti ukurnya (Tahap 1).
+OVERRIDES = {}
 toml, names = sys.argv[1], sys.argv[2]
 want = {}
 for l in open(names, encoding='utf8'):

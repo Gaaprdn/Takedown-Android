@@ -1,4 +1,4 @@
-// "My Music", a list of its own beside the game's EA Trax, which it leaves as it is: every sound file in PrdnID/Street2/music, with a
+// "My Music", a list of its own beside the game's EA Trax, which it leaves as it is: every sound file in PrdnID/Burnout3/music, with a
 // mode each and an order of the player's, kept in playlist.txt there. Songs are decoded by the phone's own codecs (NDK media, so mp3,
 // aac, ogg, opus, flac and wav need nothing of ours), resampled to the mixer's rate and added to its mix. The game's music all goes
 // through one 6 channel buffer with its other sounds, so it cannot be held back here: MusicFrame turns EA Trax off while this plays.

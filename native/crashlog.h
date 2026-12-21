@@ -1,6 +1,6 @@
 #pragma once
 // 0.2.0.devbug (permintaan pengguna 2026-12-12): crash.log, SELALU aktif (tanpa saklar), untuk melacak force close.
-// File: PrdnID/Street2/logs/crash.log (cadangan: folder app-specific external storage), ditambah di akhir, lebih dari
+// File: PrdnID/Burnout3/logs/crash.log (cadangan: folder app-specific external storage), ditambah di akhir, lebih dari
 // 512 KB dipindah ke crash_old.log. Sisi Java: app/.../CrashLog.java (exception Java, alasan proses dimatikan Android,
 // siklus hidup). Sisi native (file ini): sinyal fatal (SEGV, BUS, ILL, FPE, ABRT, SYS), macet tanpa frame 10 detik.
 #include <cstdint>

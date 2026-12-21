@@ -18,7 +18,7 @@
     <!-- the game's files in a folder of their own on the shared storage, when the player allows it -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-    <!-- Android 10, which has no all files access: the PrdnID/Street2 folder made and an imported image copied into it -->
+    <!-- Android 10, which has no all files access: the PrdnID/Burnout3 folder made and an imported image copied into it -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
 
     <application
@@ -35,7 +35,7 @@
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
 
         <activity
-            android:name=".Street2Activity"
+            android:name=".Burnout3Activity"
             android:label="@string/app_name"
             android:exported="true"
             android:screenOrientation="sensorLandscape"

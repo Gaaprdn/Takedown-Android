@@ -37,7 +37,7 @@ void Line(const char* fmt, ...) {
     if (!g_f) {
         namespace fs = std::filesystem;
 #ifdef __ANDROID__
-        const fs::path dir = "/storage/emulated/0/PrdnID/Street2/logs";
+        const fs::path dir = "/storage/emulated/0/PrdnID/Burnout3/logs";
 #else
         const fs::path dir = "logs";
 #endif

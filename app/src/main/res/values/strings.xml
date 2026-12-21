@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Street2</string>
+    <string name="app_name" translatable="false">Burnout 3</string>
     <string name="port_credit">Port by PrdnID</string>
     <string name="credits">Credits</string>
     <string name="credits_contributors">Contributor: Rangga Casper</string>
@@ -38,12 +38,12 @@
 
     <!-- where the game goes -->
     <string name="storage_access">Storage access</string>
-    <string name="storage_text">Street2 reads the game from the PrdnID/Street2 folder on your phone\'s storage and keeps its saves, logs and crash reports there. The game can\'t start without this access:\n\n%1$s\n\n%2$s</string>
+    <string name="storage_text">Burnout3 reads the game from the PrdnID/Burnout3 folder on your phone\'s storage and keeps its saves, logs and crash reports there. The game can\'t start without this access:\n\n%1$s\n\n%2$s</string>
     <string name="storage_all_files">Tap Allow access, turn on \"Allow access to manage all files\", then come back.</string>
     <string name="storage_permission">Tap Allow access and allow storage.</string>
     <string name="allow_access">Allow access</string>
     <string name="game_files">Game files</string>
-    <string name="game_files_text">Copy the game into the PrdnID/Street2 folder on your phone\'s storage:\n\n%1$s\n\nor into a PrdnID/Street2 folder at the top of your SD card.\n\nIts disc image (.iso), or default.xbe with its folders. The game starts as soon as they are there.\n\nOr import the disc image from your Downloads, a cloud drive or a USB stick.</string>
+    <string name="game_files_text">Copy the game into the PrdnID/Burnout3 folder on your phone\'s storage:\n\n%1$s\n\nor into a PrdnID/Burnout3 folder at the top of your SD card.\n\nIts disc image (.iso), or default.xbe with its folders. The game starts as soon as they are there.\n\nOr import the disc image from your Downloads, a cloud drive or a USB stick.</string>
 
     <string name="storage_intro">Saves, logs and the game live in this folder:</string>
     <string name="copy_path">Copy</string>
@@ -70,15 +70,15 @@
     <string name="import_failed">Import failed</string>
 
     <!-- add-on cars -->
-    <string name="game_files_intro">Put the game (.iso, or default.xbe with its folders) in this folder, or in PrdnID/Street2 on your SD card:</string>
+    <string name="game_files_intro">Put the game (.iso, or default.xbe with its folders) in this folder, or in PrdnID/Burnout3 on your SD card:</string>
     <string name="game_files_tail">The game starts as soon as the files are there. Or tap Import game to pick the .iso.</string>
 
-    <!-- start screen (StreetScreen, 0.2.8) -->
+    <!-- start screen (GameScreen, 0.2.8) -->
     <string name="btn_github">GitHub</string>
     <string name="btn_donate">Donate</string>
     <string name="btn_continue">Continue</string>
-    <string name="start_title" translatable="false">FIFA STREET 2 (USA)</string>
-    <string name="start_text">Unofficial recomp by Prdn. Team. Not affiliated with EA or FIFA. Use your own legally owned game disc. No game files are included in this app.</string>
+    <string name="start_title" translatable="false">BURNOUT 3: TAKEDOWN (USA)</string>
+    <string name="start_text">Unofficial recomp by Prdn. Team. Not affiliated with EA, Criterion or Acclaim. Use your own legally owned game disc. No game files are included in this app.</string>
     <string name="start_no_game">Put the game files (Region) in this folder, then come back here. Or tap Import Game to pick the disc image (.iso).</string>
     <string name="update_banner_title">UPDATE AVAILABLE — %1$s</string>
     <string name="update_banner_sub">Performance and bug-fix update.</string>

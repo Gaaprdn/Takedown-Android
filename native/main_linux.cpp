@@ -478,7 +478,7 @@ int main(int, char**) {
     // XBE_PERF in the environment, or a file named perf beside the executable, as on Android
 
     std::string title = Utf8(app::kGame.title);
-    SDL_SetAppMetadata(title.c_str(), nullptr, "Recomp.PrdnID.FifaStreet2");
+    SDL_SetAppMetadata(title.c_str(), nullptr, "Recomp.PrdnID.Burnout3");
     // a touch screen's touches are the touch controls' and FEng's, not a mouse; the mouse is not a touch
     SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
     SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS, "0");

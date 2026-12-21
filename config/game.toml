@@ -1,5 +1,5 @@
-# FIFA Street 2 (USA, EA-133), title 0x45410085, XDK 5849
-# default.xbe SHA-1 9c59ced6a2e361ba7130bb0dbfdb9106026574d5
+# Burnout 3: Takedown (USA), title 0x4541005B, XDK 5849
+# default.xbe SHA-1 2b25b18c759f72386917b711291cf2fb79da5d5c
 # Placeholder: build.bat/build.sh menjalankan xbe_symbols dan menimpa file ini.
 # Jangan menambah [symbols] dengan tangan sebelum itu.
 [xbe]

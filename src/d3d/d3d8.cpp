@@ -637,7 +637,7 @@ HLE_WRAP(Lock2DSurface, 6) {
     if ((a[5] & 0x20) && res && g_backend) {  // D3DLOCK_NOOVERWRITE
         std::lock_guard<std::recursive_mutex> lock(g_lock);
         g_backend->SyncLate(mem::VirtualFromPhysical(R32(res + kResData)));
-        // FIFA Street 2 (DUGAAN, belum diuji): teks ditulis CPU ke strip P8 lewat lock NOOVERWRITE, yang melewati
+        // dari port FIFA Street 2 (DUGAAN, belum diuji di Burnout 3): teks ditulis CPU ke strip P8 lewat lock NOOVERWRITE, yang melewati
         // BlockOnResource (satu-satunya tempat MarkDirty). Tanpa tanda ini tekstur baru diunggah ulang lewat hash
         // sampel/penuh (tiap 8-32 frame), jadi teks basi atau tidak tampil.
         gpu::MarkDirty(res);

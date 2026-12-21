@@ -471,7 +471,7 @@ using Layout = std::array<Place, kPlaces>;
 // Nitrous over the gas, the e-brake over the brake, Speedbreaker and Look Back near them; a small dpad for the menus
 // high on the left, Back, the settings and Start along the top, Black (the camera) in the top right corner, the gear
 // lever (the right stick) low in the middle. No left stick, no other shoulders
-// fifa street 2: a whole pad (the name stays from the racing layout). the RESET place is unused
+// a whole pad (the name stays from the racing layout). the RESET place is unused
 constexpr Layout kRacing = {{
     // 0.2.0.devbug44 (the player's picture, 1492x672): the XBOX look's places. A B X Y in a diamond on the right, LT and RT in the
     // top corners with WHITE and BLACK under them, BACK and START small at the top middle, the dpad (the Xbox disc between) high
@@ -1498,7 +1498,7 @@ void UpdateStick(const Finger& f) {
 // 0.1.9 (clarification): sprint must be harder to activate; require a near-maximum stick push.
 constexpr float kSprintOn = 0.985f, kSprintOff = 0.96f, kSkillSwipe = 0.6f;
 constexpr uint64_t kYPulseMs = 90;
-constexpr bool kFifaGestures = false;  // NBA: Y tombol biasa, turbo lewat LT/RT (gestur di atas milik FIFA)
+constexpr bool kSportGestures = false;  // NBA: Y tombol biasa, turbo lewat LT/RT (gestur di atas milik game olahraga; tidak dipakai Burnout 3)
 enum { kSkillNone = -1, kSkillUp = 0, kSkillDown = 1, kSkillLeft = 2, kSkillRight = 3 };
 
 // the touch screen's match controls: the play itself, no menu, scene, cinematic or editor over it
@@ -1519,7 +1519,7 @@ struct SkillPad {
 };
 SkillPad SkillNow() {
     SkillPad p;
-    if (!kFifaGestures || !MatchPlayTouch()) return p;
+    if (!kSportGestures || !MatchPlayTouch()) return p;
     for (const Finger& f : g_fingers) {
         if (f.role != Role::Button || kButtons[f.button].press != kAnalogY) continue;
         p.held = true;
@@ -1573,7 +1573,7 @@ void Recount() {
     if (!rstick) g_rstick_x = g_rstick_y = 0;
     // SKILL (Y) in a match's play: latch a swipe (and whether a hold came before it), and keep Y itself down only
     // through Apply (a tap's pulse on the lift, or a swipe's combo), never as a plain press
-    if (kFifaGestures && MatchPlayTouch()) {
+    if (kSportGestures && MatchPlayTouch()) {
         for (Finger& f : g_fingers) {
             if (f.role != Role::Button || kButtons[f.button].press != kAnalogY || f.y_swiped) continue;
             if (std::hypot(f.x - f.x0, f.y - f.y0) >= Radius(f.button) * kSkillSwipe) {
@@ -2361,7 +2361,7 @@ void FingerUp(SDL_FingerID id) {
             FeSwipe(f);
         }
     // SKILL (Y) lifted in a match's play: without a swipe Y is pressed from the lift; with one its combo stays for a moment
-    if (kFifaGestures && MatchPlayTouch())
+    if (kSportGestures && MatchPlayTouch())
         for (const Finger& f : g_fingers) {
             if (f.id != id || f.role != Role::Button || kButtons[f.button].press != kAnalogY) continue;
             if (!f.y_swiped) {
@@ -2586,7 +2586,7 @@ void Apply(int port, input::Pad& pad) {
         pad.ly = int16_t(std::clamp(g_stick_y, -1.0f, 1.0f) * 32767.0f);
     }
     const bool match_play = MatchPlayTouch();
-    if (const bool sprint = Sprinting(); kFifaGestures && match_play && sprint) pad.analog[kAnalogRT] = 0xFF;  // SPRINT: the left stick far out
+    if (const bool sprint = Sprinting(); kSportGestures && match_play && sprint) pad.analog[kAnalogRT] = 0xFF;  // SPRINT: the left stick far out
     // SKILL (Y): see SkillNow for the gestures
     if (match_play) {
         const SkillPad sk = SkillNow();
@@ -3409,7 +3409,7 @@ void Draw() {
             }
         }
         // 0.1.6: in a match the SKILL button (Y) swipes: four arrows just outside it, the one swiped lit (Dpad + L)
-        if (kFifaGestures && !editing && kButtons[i].press == kAnalogY && MatchPlayTouch()) {
+        if (kSportGestures && !editing && kButtons[i].press == kAnalogY && MatchPlayTouch()) {
             const SkillPad sk = SkillNow();
             const int dir = sk.dir;
             const ImVec2 at(cx, cy);

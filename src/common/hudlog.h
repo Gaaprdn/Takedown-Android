@@ -1,6 +1,6 @@
 #pragma once
 // 0.2.0.devbug (permintaan pengguna 2026-12-12): log diagnosis HUD pertandingan yang hilang (teks/angka tidak tergambar).
-// Ini SATU-SATUNYA log yang aktif (log.h lain tetap mati sejak 0.6.47). File: PrdnID/Street2/logs/hud_diag.log,
+// Ini SATU-SATUNYA log yang aktif (log.h lain tetap mati sejak 0.6.47). File: PrdnID/Burnout3/logs/hud_diag.log,
 // dibuat ulang tiap game dibuka, maksimal 8 MB, digabung per 2 detik supaya kecil. Lihat CATATAN_BUG.md, bug #19.
 #include <cstdint>
 

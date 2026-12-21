@@ -1,7 +1,7 @@
-# Hook FIFA Street 2: KOSONG sengaja (roadmap tahap 2).
-# Hook lama di 0x2239F0 (NbaProjAspect) adalah alamat NBA Street V3 dan tidak berlaku di XBE FIFA Street 2.
-# Tambahkan [[hook]] HANYA dengan alamat yang sudah TERUKUR di default.xbe FIFA Street 2
-# (SHA-1 9c59ced6a2e361ba7130bb0dbfdb9106026574d5). Contoh bentuk:
+# Hook Burnout 3 (title 0x4541005B): KOSONG sengaja (roadmap Tahap 0).
+# Hook port game lain tidak berlaku di XBE Burnout 3.
+# Tambahkan [[hook]] HANYA dengan alamat yang sudah TERUKUR di default.xbe Burnout 3
+# (SHA-1 2b25b18c759f72386917b711291cf2fb79da5d5c). Contoh bentuk:
 #   [[hook]]
 #   at = 0x00000000
 #   call = "NamaFungsiHost"

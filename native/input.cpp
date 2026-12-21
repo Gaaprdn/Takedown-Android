@@ -297,7 +297,7 @@ void Read(SDL_Gamepad* pad, Pad& p) {
 
 // A controller Android hands over without its device: some phones' game services (MIUI's on a Redmi Note 8 Pro)
 // take a DualShock 4 and pass its buttons and sticks on as a virtual device, which SDL takes for no controller.
-// Street2Activity sends those here as Android's key codes and axes; they play port 0.
+// Burnout3Activity sends those here as Android's key codes and axes; they play port 0.
 constexpr int kLooseCodes = 512;  // Android's key codes held, the controller's all under 320
 struct Loose {
     std::bitset<kLooseCodes> keys;
@@ -514,8 +514,8 @@ bool SelectClaimed(SDL_Gamepad* pad, const PadBinds& binds) {
 }  // namespace
 
 #ifdef __ANDROID__
-// Street2Activity: the loose controller's buttons, sticks and triggers, and its letting go when the app loses the focus
-extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_FifaStreet2_Street2Activity_nativeLooseKey(JNIEnv*, jclass, jint code,
+// Burnout3Activity: the loose controller's buttons, sticks and triggers, and its letting go when the app loses the focus
+extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_Burnout3_Burnout3Activity_nativeLooseKey(JNIEnv*, jclass, jint code,
                                                                                      jboolean down) {
     // every button kept, a generic controller's BUTTON_1 to 16 too: the CONTROLLER page can bind them
     if (code < 0 || code >= kLooseCodes) return;
@@ -524,7 +524,7 @@ extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_FifaStreet2_Street2Activity
     g_loose.keys[size_t(code)] = down;
 }
 
-extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_FifaStreet2_Street2Activity_nativeLooseAxes(JNIEnv*, jclass, jfloat lx,
+extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_Burnout3_Burnout3Activity_nativeLooseAxes(JNIEnv*, jclass, jfloat lx,
                                                                                       jfloat ly, jfloat rx, jfloat ry,
                                                                                       jfloat lt, jfloat rt, jfloat hx,
                                                                                       jfloat hy) {
@@ -534,7 +534,7 @@ extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_FifaStreet2_Street2Activity
     g_loose.lt = lt, g_loose.rt = rt, g_loose.hx = hx, g_loose.hy = hy;
 }
 
-extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_FifaStreet2_Street2Activity_nativeLooseRelease(JNIEnv*, jclass) {
+extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_Burnout3_Burnout3Activity_nativeLooseRelease(JNIEnv*, jclass) {
     std::lock_guard lock(g_loose_lock);
     bool seen = g_loose.seen;
     g_loose = {};

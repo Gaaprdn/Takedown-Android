@@ -141,7 +141,7 @@ constexpr uint32_t kAnisoModes[] = {0, 1, 2, 3, 4};
 const char* const kAnisoNames[] = {"OFF", "4X MAX", "AS GAME", "8X", "16X"};
 constexpr uint32_t kColorStyles[] = {0, 4, 5, 6};  // the numbers 1 to 3 (smooth, film, colorful) were dropped in 0.1.16
 constexpr uint32_t kFpsOverlays[] = {0, 1, 2};
-const char* const kFpsOverlayNames[] = {"STREET2", "SIMPLE", "OFF"};  // 0.2.10: the metal plate, the glass bar, nothing (both after the player's pictures)
+const char* const kFpsOverlayNames[] = {"PLATE", "SIMPLE", "OFF"};  // 0.2.10: the metal plate, the glass bar, nothing (both after the player's pictures)
 const char* const kColorStyleNames[] = {"ORIGINAL", "REALISTIC", "MODERN", "VIVID"};
 constexpr uint32_t kAudioOutputs[] = {audio::kOutputAuto, audio::kOutputMono, audio::kOutputStereo,
                                       audio::kOutputSurround};
@@ -388,7 +388,7 @@ constexpr Row kGraphicsRows[] = {
 #ifndef __ANDROID__  // Android runs at 60 only for now (app::Load)
     {Kind::Value, kMaxFps, "GAME FPS"},
 #endif
-    // FIFA STREET: the panel shows the CPU's and GPU's load and temperatures (and the battery's) under the frame rate;
+    // the panel shows the CPU's and GPU's load and temperatures (and the battery's) under the frame rate;
     // SIMPLE: the same numbers in one line at top centre, coloured by how hard the phone works; OFF: none
     {Kind::Value, kFpsOverlay, "FPS OVERLAY"},
 };
@@ -417,7 +417,7 @@ constexpr Row kGraphicsCustomRows[] = {
 #ifndef __ANDROID__  // Android runs at 60 only for now (app::Load)
     {Kind::Value, kMaxFps, "GAME FPS"},
 #endif
-    // FIFA STREET: the panel shows the CPU's and GPU's load and temperatures (and the battery's) under the frame rate;
+    // the panel shows the CPU's and GPU's load and temperatures (and the battery's) under the frame rate;
     // SIMPLE: the same numbers in one line at top centre, coloured by how hard the phone works; OFF: none
     {Kind::Value, kFpsOverlay, "FPS OVERLAY"},
 };
@@ -1141,7 +1141,7 @@ void DrawTitle() {
 void DrawMusic(float em) {
     using namespace music;
     if (!HasSongs()) {
-        ImGui::TextWrapped("No songs. Put sound files in PrdnID/Street2/music and open the game again.");
+        ImGui::TextWrapped("No songs. Put sound files in PrdnID/Burnout3/music and open the game again.");
         return;
     }
     float button = em * 7;
@@ -1716,7 +1716,7 @@ void DrawStreetOverlay(double fps, float cpu, float gpu, float bat) {
 
 }  // namespace
 
-// the overlay, in a match only: STREET2 the metal plate, SIMPLE the glass bar (both with the phone's name and "Prdn." over them), OFF none
+// the overlay, in a match only: PLATE the metal plate, SIMPLE the glass bar (both with the phone's name and "Prdn." over them), OFF none
 void DrawFpsCounter(double fps) {
     const game::Options& o = game::Opt();
     if (o.fps_overlay >= 2 || MenuOpen() || !game::InMatch() || game::MatchPaused()) return;  // 2: OFF

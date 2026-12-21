@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "GAME_TITLE=Street2"
+set "GAME_TITLE=Burnout3"
 set "GAME_XBE=default.xbe"
 title %GAME_TITLE% - Build
 cd /d "%~dp0"

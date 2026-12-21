@@ -381,7 +381,7 @@ void InitUi() {
     touch::LoadArt();
 }
 
-// the PrdnID/Street2 folder can be written: all files access (Android 10: the storage permission) is granted
+// the PrdnID/Burnout3 folder can be written: all files access (Android 10: the storage permission) is granted
 bool SharedWritable() {
     std::filesystem::path probe = std::filesystem::path(host::kShared) / ".write";
     std::error_code ec;
@@ -393,7 +393,7 @@ bool SharedWritable() {
     return true;
 }
 
-// The game, its saves and its logs are in the PrdnID/Street2 folder, so nothing starts without the access to it: the
+// The game, its saves and its logs are in the PrdnID/Burnout3 folder, so nothing starts without the access to it: the
 // activity asks for it (and asks again each time the app comes back without it), this waits, keeping SDL's events
 // moving; the player leaves for the settings page and comes back meanwhile
 void WaitForSharedAccess() {
@@ -412,7 +412,7 @@ void WaitForSharedAccess() {
     }
 }
 
-// 0.2.8: the start screen (StreetScreen, LANJUT) holds the game: nothing loads until the player presses it. The activity calls
+// 0.2.8: the start screen (GameScreen, LANJUT) holds the game: nothing loads until the player presses it. The activity calls
 // nativeStartGame from there; the events keep moving meanwhile, as in WaitForSharedAccess
 std::atomic<bool> g_start_pressed{false};
 
@@ -428,7 +428,7 @@ void WaitForStartButton() {
     }
 }
 
-// The saves (the console's hard disk) in the PrdnID/Street2 folder beside the game, where the player can reach, back up
+// The saves (the console's hard disk) in the PrdnID/Burnout3 folder beside the game, where the player can reach, back up
 // and move them; versions before kept them in the app's own folder, which Android deletes with the app. Those are
 // copied over once, into a folder of their own first so a copy cut short is not taken for the saves; the old ones stay
 // where they were. A copy that fails keeps the game on the old ones
@@ -540,7 +540,7 @@ int main(int, char**) {
     music::Start((std::filesystem::path(host::kShared) / "music").string());
     if (!kernel::Boot(std::move(game.xbe), IMAGE_XBE, game.dir.string(), hdd.string())) {
         host::Message(Utf8(app::kGame.short_title), app::Ui("The game failed to start, see the log in the logs folder.", false),
-                      app::Ui("OK", false), "");  // 0.2.8: the app's one look (StreetScreen)
+                      app::Ui("OK", false), "");  // 0.2.8: the app's one look (GameScreen)
         return 1;
     }
     WatchForHangs(D3dPresents);
@@ -556,8 +556,8 @@ int main(int, char**) {
 }
 
 #ifdef __ANDROID__
-// Street2Activity: the player pressed LANJUT on the start screen
-extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_FifaStreet2_Street2Activity_nativeStartGame(JNIEnv*, jclass) {
+// Burnout3Activity: the player pressed LANJUT on the start screen
+extern "C" JNIEXPORT void JNICALL Java_Recomp_PrdnID_Burnout3_Burnout3Activity_nativeStartGame(JNIEnv*, jclass) {
     g_start_pressed.store(true);
 }
 #endif

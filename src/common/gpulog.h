@@ -1,6 +1,6 @@
 #pragma once
 // .devbug28: GENERAL > GPU LOG (Options::gpu_log, default mati), terpisah dari HUD LOG.
-// File PrdnID/Street2/logs/gpu_diag.log, dibuat ulang tiap game dibuka, maksimal 4 MB.
+// File PrdnID/Burnout3/logs/gpu_diag.log, dibuat ulang tiap game dibuka, maksimal 4 MB.
 
 namespace gpulog {
 

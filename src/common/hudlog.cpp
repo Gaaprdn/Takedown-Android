@@ -69,7 +69,7 @@ bool Open() {
     g_tried = true;
     namespace fs = std::filesystem;
 #ifdef __ANDROID__
-    fs::path dir = "/storage/emulated/0/PrdnID/Street2/logs";
+    fs::path dir = "/storage/emulated/0/PrdnID/Burnout3/logs";
 #else
     fs::path dir = "logs";
 #endif

@@ -2,7 +2,7 @@
 // dashboard's) is checked as the game checks it on loading: "MC02" at 0, the file's size at 4, the header's 0x38 bytes
 // signed at 0x38 (0x30EC70 to 0x30ECE6) and the rest from 0x54 signed at 0x24, both HMAC-SHA1 with the title's signature
 // key, which the kernel here leaves zero (XboxSignatureKey; XCalculateSignature reads it straight). A good one is copied to
-// PrdnID/Street2/backups/saves/<folder>/<file>/<stamp> when it differs from the newest copy there, the newest ten kept. A bad
+// PrdnID/Burnout3/backups/saves/<folder>/<file>/<stamp> when it differs from the newest copy there, the newest ten kept. A bad
 // one, a write cut short (the app killed while the game saved: the Mods Loader stops the game, Android ends apps in the
 // background), is put back from its newest good copy, the bad one kept in the backups as <stamp>.bad. A profile the game
 // itself turned down (its car list's hash, src/game/saves.cpp) is not bad here and is left alone
