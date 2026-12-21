@@ -13,7 +13,8 @@ Aturan: kerjakan satu tahap per sesi. Alamat FIFA/NBA tidak berlaku; setiap alam
 Selesai jika: tidak ada lagi alamat atau identitas FIFA yang dipakai build. Hasil: lihat `CATATAN_BUG.md` (daftar sisa yang sengaja ditunda ke Tahap 3/7/8).
 
 ## Tahap 1: Simbol dan rekompilasi
-- [ ] Jalankan `xbe_symbols`, catat fungsi yang tidak ketemu
+- [x] Jalankan `xbe_symbols`, catat fungsi yang tidak ketemu (21 Des 2026, CI; daftar `missing` ada di log, dicek di Tahap 2)
+- [~] Isi `[abi]` 7 fungsi D3D (`tools/set_abi.py`, urutan argumen dibuktikan dari disassembly; belum diuji build)
 - [ ] Jalankan `xbe_recomp` sampai tanpa error
 - [ ] APK berhasil dibuat di GitHub Actions
 

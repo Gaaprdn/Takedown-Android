@@ -65,6 +65,7 @@ findstr /b /l /c:"[symbols]" config\game.toml >nul 2>nul && goto :recompile
 python -I tools\ensure_symbols.py config\game.toml tools\host_symbols.txt || goto :fail
 
 :recompile
+python -I tools\set_abi.py config\game.toml || goto :fail
 echo [4/5] Recompiling %GAME_XBE% into generated\game
 "%TOOLS%\xbe_recomp.exe" config\game.toml --xdk "%SDK%\xdk" >recomp.log 2>&1 || (type recomp.log & goto :fail)
 

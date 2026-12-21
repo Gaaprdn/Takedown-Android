@@ -68,6 +68,7 @@ if ! grep -q '^\[symbols\]' config/game.toml 2>/dev/null; then
 fi
 
 # ---------------------------------------------------------------- recompile
+python3 -I tools/set_abi.py config/game.toml || fail "[abi] belum lengkap."
 echo "[4/5] Recompiling $GAME_XBE into generated/game"
 "$TOOLS/xbe_recomp" config/game.toml --xdk "$SDK/xdk" >/dev/null || fail "Read the last message above."
 
