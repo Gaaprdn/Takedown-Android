@@ -1,3 +1,6 @@
+## 0.1.5 (Beta, belum dirilis): uji perbaikan tampilan balapan
+- Squeeze widescreen warisan FIFA dimatikan (`HudSqueezeFactor` = 1).
+
 ## 0.1.4 (Beta, belum dirilis): crash saat masuk game
 - Rekursi tak berujung `Walk` -> `EndPrimitive` -> `DrawUp` -> `SyncDeferred` -> `Walk`: `g_walk` kini dimajukan sebelum perintah dibaca.
 

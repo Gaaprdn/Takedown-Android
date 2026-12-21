@@ -633,7 +633,9 @@ std::string HudSqueezeClip(std::string src) {
 // the squeeze factor now: the HUD's own shape (touch::HudAspect, bawaan 16:9; layout.toml hud_aspect) over the frame's shape, in menus and
 // in a match (0.2.9, diambil dari FIFA Street pertama 0.1.45; tidak lagi lewat InMatch). Mati bila hud_aspect >= bentuk bingkai (mis. 2.5).
 float HudSqueezeFactor() {
-    return touch::HudSqueeze();
+    // Burnout 3: squeeze 2D warisan FIFA Street dimatikan. InMatch() tidak mengenali game ini, sehingga semua draw di
+    // target 4:3 (termasuk adegan 3D dan pass layar penuh) ikut dimampatkan.
+    return 1.0f;
 }
 
 // the game's 2D layer leaves oPos.w at 0: screen space, drawn with w = 1 as XYZRHW is

@@ -4,6 +4,8 @@
 Versi 0.1.1 Beta. Tahap 0 dan 1 selesai, Tahap 2 berjalan: 0.1.1 memperbaiki crash SetTile (belum diuji di HP, lihat riwayat 2026-12-22). Riwayat project dasar (FIFA Street 2) dan leluhurnya (NBA Street V3): `arsip/`.
 
 ## Riwayat
+- 2026-12-22 (0.1.5): tampilan balapan rusak (v0.1.4). TERUKUR (hud_diag): k=0.800 aktif, m selalu 0. DUGAAN: squeeze itu merusak adegan 3D dan pass layar penuh.
+  Belum diuji. Bila adegan terbalik di atas masih ada, periksa render target (refleksi/env map). Referensi widescreen: NFSU2 `src/game/widescreen.cpp` (skala x matriks proyeksi; alamat harus diukur ulang).
 - 2026-12-22 (0.1.4): stack overflow (`crash_..._8165.log`, `..._13764.log`). TERUKUR dari libmain.so: siklus Walk -> ApplyImmediateMethod -> EndPrimitive -> DrawUp
   -> SyncDeferred -> Walk. Walk baru menyetel `g_walk = end` setelah loop, sehingga Walk bersarang membaca ulang Begin..End yang sama. Perbaikan di `src/d3d/d3d8.cpp`. Belum diuji di HP.
 - 2026-12-22 (0.1.3): BELUM diperbaiki: `crash_2026-12-22_05-57-10_8165.log` (v0.1.2, SIGSEGV code=2, fault_addr=sp+0x20, uptime 67 s, thread guest 14).
