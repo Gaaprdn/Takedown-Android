@@ -4,7 +4,7 @@ name: ekstrak
 on:
   workflow_dispatch:
   push:
-    paths: ['*.[zZ][iI][pP]']
+    paths: ['*.[zZ][iI][pP]', '.github/workflows/ekstrak.yml']
 
 permissions:
   contents: write
@@ -24,7 +24,18 @@ jobs:
         run: |
           shopt -s nullglob
           zips=(*.[zZ][iI][pP])
-          if [ ${#zips[@]} -eq 0 ]; then echo "::notice::tidak ada file .zip"; exit 0; fi
+          # pindahkan folder FifaStreet2-* yang sudah terlanjur terekstrak ke root
+          for d in FifaStreet2-*/; do
+            d="${d%/}"
+            echo "memindahkan isi $d ke root"
+            # .github di dalamnya dibiarkan: token workflow tidak boleh mengubah workflow
+            for f in "$d"/* "$d"/.[!.]*; do
+              [ "${f##*/}" = .github ] && continue
+              cp -a "$f" .
+              rm -rf -- "$f"
+            done
+            rmdir "$d" 2>/dev/null || true
+          done
           for z in "${zips[@]}"; do
             echo "mengekstrak: $z"
             tmp=$(mktemp -d)
@@ -58,5 +69,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -f
-          git commit -m "Ekstrak: ${zips[*]}" || echo "tidak ada perubahan"
+          git commit -m "Ekstrak/rapikan ${zips[*]}" || echo "tidak ada perubahan"
           git push
