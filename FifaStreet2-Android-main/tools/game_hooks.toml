@@ -1,0 +1,7 @@
+# Hook FIFA Street 2: KOSONG sengaja (roadmap tahap 2).
+# Hook lama di 0x2239F0 (NbaProjAspect) adalah alamat NBA Street V3 dan tidak berlaku di XBE FIFA Street 2.
+# Tambahkan [[hook]] HANYA dengan alamat yang sudah TERUKUR di default.xbe FIFA Street 2
+# (SHA-1 9c59ced6a2e361ba7130bb0dbfdb9106026574d5). Contoh bentuk:
+#   [[hook]]
+#   at = 0x00000000
+#   call = "NamaFungsiHost"

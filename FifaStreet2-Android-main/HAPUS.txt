@@ -1,0 +1,26 @@
+# Daftar hapus untuk workflow ekstrak.yml: baris yang diawali "HAPUS: " dihapus otomatis saat street2.zip diekstrak.
+# Baris lain hanya catatan. Bila ekstrak.yml belum menjalankannya, hapus manual di GitHub.
+# 0.1.0 (ganti ke FIFA Street 2): folder paket Java lama (kelas pindah ke Recomp/PrdnID/Street2).
+HAPUS: app/src/main/java/Recomp/PrdnID/NbaStreetV3
+
+# 0.2.7 (package baru Recomp.PrdnID.FifaStreet2): folder Java lama dipindah.
+HAPUS: app/src/main/java/Recomp/PrdnID/Street2/BugReport.java
+HAPUS: app/src/main/java/Recomp/PrdnID/Street2/CrashLog.java
+HAPUS: app/src/main/java/Recomp/PrdnID/Street2/DialogHandle.java
+HAPUS: app/src/main/java/Recomp/PrdnID/Street2/GameImporter.java
+HAPUS: app/src/main/java/Recomp/PrdnID/Street2/GlassDialog.java
+HAPUS: app/src/main/java/Recomp/PrdnID/Street2/ReportProvider.java
+HAPUS: app/src/main/java/Recomp/PrdnID/Street2/Street2Activity.java
+HAPUS: app/src/main/java/Recomp/PrdnID/Street2/StreetDialog.java
+HAPUS: app/src/main/java/Recomp/PrdnID/Street2/StreetImport.java
+HAPUS: app/src/main/java/Recomp/PrdnID/Street2/UpdateChecker.java
+
+# 0.2.8: skin dialog tunggal StreetScreen.
+HAPUS: app/src/main/java/Recomp/PrdnID/FifaStreet2/GlassDialog.java
+HAPUS: app/src/main/java/Recomp/PrdnID/FifaStreet2/StreetDialog.java
+
+# 0.2.10: panel FPS lama diganti overlay dua versi (aset baru perf_st_*, perf_sm_*).
+HAPUS: app/src/main/assets/touch/perf_panel.png
+HAPUS: app/src/main/assets/touch/perf_glyphs.png
+HAPUS: app/src/main/assets/touch/perf_sm_g.png
+HAPUS: tools/fonts/Poppins-Bold.ttf

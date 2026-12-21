@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Street2</string>
+    <string name="port_credit">Port by PrdnID</string>
+    <string name="credits">Credits</string>
+    <string name="credits_contributors">Contributor: Rangga Casper</string>
+    <string name="close">Close</string>
+
+    <!-- updates -->
+    <string name="checking_updates">Checking for updates…</string>
+    <string name="update_check_failed">Update check failed</string>
+    <string name="update_unreachable">Couldn\'t reach GitHub. Check your internet connection and try again.</string>
+    <string name="no_update">No update</string>
+    <string name="latest_version">You have the latest version (%1$s).</string>
+    <string name="update_available">Update available</string>
+    <string name="update_is_available">%1$s is available</string>
+    <string name="update_installed">(you have %1$s)</string>
+    <string name="update_whats_new">What\'s new:</string>
+    <string name="update_install_over">Install it over this one: your settings and saves stay.</string>
+    <string name="open_repo">Open repo</string>
+    <string name="update_manual">Nothing is downloaded by itself: open the release page, then download the APK yourself.</string>
+    <string name="download">Download</string>
+    <string name="skip_version">Skip this version</string>
+    <string name="later">Later</string>
+
+    <!-- bug report (devbug40) -->
+    <string name="report_email" translatable="false">prdn.studios@gmail.com</string>
+    <string name="report_preparing">Preparing the bug report…</string>
+    <string name="report_failed">Couldn\'t prepare the bug report.</string>
+    <string name="report_send_with">Send the bug report with</string>
+    <string name="report_crash_title">The game closed unexpectedly</string>
+    <string name="report_crash_message">The last session ended with a crash. Send a bug report (logs, settings and device info; no saves) to help fix it?</string>
+    <string name="report_send">Send report</string>
+    <string name="report_stuck_title">The game seems stuck</string>
+    <string name="report_stuck_message">No picture for 10 seconds. Send a bug report (logs, settings and device info; no saves) now? You can keep waiting; if it recovers this closes by itself.</string>
+    <string name="report_keep_waiting">Keep waiting</string>
+    <string name="update_off">Update checking is off in this test build.</string>
+
+    <!-- where the game goes -->
+    <string name="storage_access">Storage access</string>
+    <string name="storage_text">Street2 reads the game from the PrdnID/Street2 folder on your phone\'s storage and keeps its saves, logs and crash reports there. The game can\'t start without this access:\n\n%1$s\n\n%2$s</string>
+    <string name="storage_all_files">Tap Allow access, turn on \"Allow access to manage all files\", then come back.</string>
+    <string name="storage_permission">Tap Allow access and allow storage.</string>
+    <string name="allow_access">Allow access</string>
+    <string name="game_files">Game files</string>
+    <string name="game_files_text">Copy the game into the PrdnID/Street2 folder on your phone\'s storage:\n\n%1$s\n\nor into a PrdnID/Street2 folder at the top of your SD card.\n\nIts disc image (.iso), or default.xbe with its folders. The game starts as soon as they are there.\n\nOr import the disc image from your Downloads, a cloud drive or a USB stick.</string>
+
+    <string name="storage_intro">Saves, logs and the game live in this folder:</string>
+    <string name="copy_path">Copy</string>
+    <string name="path_copied">Folder path copied</string>
+    <string name="cancel_import_text">Cancel importing %1$s? What has not finished importing will be deleted.</string>
+    <string name="yes_cancel">Yes, cancel</string>
+    <string name="continue_import">Keep importing</string>
+
+    <!-- importing a disc image -->
+    <string name="import_game">Import game</string>
+    <string name="no_file_picker">This phone has no file picker to choose the disc image with.</string>
+    <string name="choose_iso">Choose the game\'s disc image, a file ending in .iso.</string>
+    <string name="not_enough_space">Not enough space</string>
+    <string name="space_needed">The disc image needs %1$.1f GB free, there are %2$.1f GB.</string>
+    <string name="import_starting">Starting…</string>
+    <string name="importing">Importing %1$s</string>
+    <string name="import_progress">%1$.2f of %2$.2f GB</string>
+    <string name="not_xbox_image">%1$s is not an Xbox disc image.</string>
+    <string name="copy_stopped">The copy stopped early.</string>
+    <string name="copy_failed">The copy failed: %1$s</string>
+    <string name="not_in_place">The image could not be put in place.</string>
+    <string name="game_imported">Game imported</string>
+    <string name="game_imported_text">%1$s is ready. Tap Continue to start the game.</string>
+    <string name="import_failed">Import failed</string>
+
+    <!-- add-on cars -->
+    <string name="game_files_intro">Put the game (.iso, or default.xbe with its folders) in this folder, or in PrdnID/Street2 on your SD card:</string>
+    <string name="game_files_tail">The game starts as soon as the files are there. Or tap Import game to pick the .iso.</string>
+
+    <!-- start screen (StreetScreen, 0.2.8) -->
+    <string name="btn_github">GitHub</string>
+    <string name="btn_donate">Donate</string>
+    <string name="btn_continue">Continue</string>
+    <string name="start_title" translatable="false">FIFA STREET 2 (USA)</string>
+    <string name="start_text">Unofficial recomp by Prdn. Team. Not affiliated with EA or FIFA. Use your own legally owned game disc. No game files are included in this app.</string>
+    <string name="start_no_game">Put the game files (Region) in this folder, then come back here. Or tap Import Game to pick the disc image (.iso).</string>
+    <string name="update_banner_title">UPDATE AVAILABLE — %1$s</string>
+    <string name="update_banner_sub">Performance and bug-fix update.</string>
+    <string name="cancel">Cancel</string>
+    <string name="cancel_import_title">Cancel import?</string>
+</resources>

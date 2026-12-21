@@ -1,0 +1,8 @@
+{
+  "aktif": false,
+  "id": "contoh-1",
+  "judul": "Judul pengumuman (maks 80 karakter)",
+  "isi": "Isi pengumuman (maks 300 karakter).",
+  "tombol": "BUKA",
+  "tautan": "https://contoh.com"
+}

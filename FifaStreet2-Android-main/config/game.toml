@@ -1,0 +1,6 @@
+# FIFA Street 2 (USA, EA-133), title 0x45410085, XDK 5849
+# default.xbe SHA-1 9c59ced6a2e361ba7130bb0dbfdb9106026574d5
+# Placeholder: build.bat/build.sh menjalankan xbe_symbols dan menimpa file ini.
+# Jangan menambah [symbols] dengan tangan sebelum itu.
+[xbe]
+path = "assets/default.xbe"
