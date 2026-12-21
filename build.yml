@@ -1,0 +1,111 @@
+# Build APK dari sumber yang sudah diekstrak di repo (lihat ekstrak.yml).
+# Repository secrets: XBE_KEY, KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+name: build
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [ekstrak]
+    types: [completed]
+  push:
+    paths: [app/**, ci/**, config/**, native/**, sdk/**, src/**, tools/**, build.bat, CMakeLists.txt, default.xbe.enc]
+
+env:
+  XBE_SHA1: 9c59ced6a2e361ba7130bb0dbfdb9106026574d5
+  APK_NAME: Street2.apk
+
+jobs:
+  apk:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: windows-2022
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Siapkan XBE terenkripsi
+        shell: bash
+        run: |
+          [ -f build.bat ] || { echo "::error::build.bat tidak ada, jalankan workflow ekstrak dulu"; exit 1; }
+          if [ ! -f ci/default.xbe.enc ] && [ -f default.xbe.enc ]; then mkdir -p ci; cp default.xbe.enc ci/; fi
+
+      - name: Cek secrets dan XBE terenkripsi
+        shell: bash
+        env:
+          XBE_KEY: ${{ secrets.XBE_KEY }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          fail=0
+          for v in XBE_KEY KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            [ -n "${!v}" ] || { echo "::error::secret $v belum diisi"; fail=1; }
+          done
+          [ -f ci/default.xbe.enc ] || { echo "::error::ci/default.xbe.enc belum ada"; fail=1; }
+          exit $fail
+
+      - name: Dekripsi XBE dan siapkan keystore
+        shell: bash
+        env:
+          XBE_KEY: ${{ secrets.XBE_KEY }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p assets
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in ci/default.xbe.enc -out assets/default.xbe -pass env:XBE_KEY \
+            || { echo "::error::dekripsi gagal, XBE_KEY tidak cocok"; exit 1; }
+          echo "$XBE_SHA1  assets/default.xbe" | sha1sum -c - || { echo "::error::SHA-1 XBE salah"; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "BLACK_KEYSTORE=$(cygpath -m "$RUNNER_TEMP/release.jks")" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Android SDK, NDK, CMake
+        shell: pwsh
+        run: |
+          & "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat" "platforms;android-34" "ndk;28.2.13676358" "cmake;3.31.6"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Rekompilasi dan build
+        shell: pwsh
+        env:
+          BLACK_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          BLACK_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          BLACK_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          GRADLE_ARGS: -PversionCode=${{ github.run_number }}
+        run: |
+          cmd /c "build.bat 2>&1" | Tee-Object -FilePath build.log
+          exit $LASTEXITCODE
+
+      - name: Ringkas error
+        if: failure()
+        shell: pwsh
+        run: |
+          $logs = @("build.log", "recomp.log") | Where-Object { Test-Path $_ }
+          if ($logs) {
+            Select-String -Path $logs -Pattern "error[ :]|FAILED|What went wrong|BUILD FAILED" -Context 2,4 |
+              Select-Object -First 60 | Out-String -Width 300 | Tee-Object -FilePath error.txt
+          }
+
+      - name: Nama APK
+        shell: bash
+        run: cp app/build/outputs/apk/release/app-release.apk "$APK_NAME"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Street2-apk
+          path: ${{ env.APK_NAME }}
+
+      # game.toml berisi [symbols], dipakai di tahap 3
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: log-dan-simbol
+          path: |
+            config/game.toml
+            build.log
+            recomp.log
+            error.txt
+          if-no-files-found: ignore
