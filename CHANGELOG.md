@@ -1,3 +1,6 @@
+## 0.1.4 (Beta, belum dirilis): crash saat masuk game
+- Rekursi tak berujung `Walk` -> `EndPrimitive` -> `DrawUp` -> `SyncDeferred` -> `Walk`: `g_walk` kini dimajukan sebelum perintah dibaca.
+
 ## 0.1.3 (Beta, belum dirilis): ikon baru, log crash lebih lengkap
 - Ikon diganti gambar dari pengguna.
 - Log crash menambah `lib+offset` dan nama fungsi per frame. Crash saat masuk game BELUM diperbaiki.

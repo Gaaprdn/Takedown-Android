@@ -2237,7 +2237,10 @@ bool ApplyTransformMethod(uint32_t m, uint32_t v) {
 // engine's constants and program are loaded, the rest is skipped
 void Walk(uint32_t end) {
     if (!g_walk || end < g_walk || end > g_scratch_push + g_scratch_size) return;
-    for (uint32_t p = g_walk; p + 4 <= end;) {
+    // the range counts as read before it is walked: an End in it draws, and the draw walks again (DrawUp -> SyncDeferred)
+    const uint32_t start = g_walk;
+    g_walk = end;
+    for (uint32_t p = start; p + 4 <= end;) {
         // count in bits 18 to 28, bit 30 keeps the method for every value
         uint32_t head = R32(p);
         uint32_t method = head & 0x1FFC;
@@ -2258,7 +2261,6 @@ void Walk(uint32_t end) {
             if (!ApplyTransformMethod(m, v)) ApplyImmediateMethod(m, v);
         }
     }
-    g_walk = end;
 }
 }  // namespace
 }  // namespace d3d
