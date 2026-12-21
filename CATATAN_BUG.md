@@ -4,6 +4,15 @@
 Versi 0.1.1 Beta. Tahap 0 dan 1 selesai, Tahap 2 berjalan: 0.1.1 memperbaiki crash SetTile (belum diuji di HP, lihat riwayat 2026-12-22). Riwayat project dasar (FIFA Street 2) dan leluhurnya (NBA Street V3): `arsip/`.
 
 ## Riwayat
+- 2026-12-22 (0.1.2): crash yang sama muncul lagi di jalur SetTile lain.
+  Log: `crash_2026-12-22_05-07-54_21548.log`: SIGSEGV code=2, fault_addr=0x100003214, uptime 6 s, frames=2 (lebih jauh dari sebelumnya: 0.1.1 sudah lolos 0x3568C5).
+  TERUKUR di `default.xbe`: alamat kembali 0x3566F3 di stack = `call 0x356982` (0x3566EE) di dalam `0x3566DA`; `0x3566DA` = implementasi SetTile asli
+  (`push ebp; sub esp,0x20`, eax = indeks tile, [ebp+8] = miniport, `ret 0x1c`, mengembalikan eax=1, menulis `[esi+0x100200..]`, `[esi+0x400904..]`, `[esi+0x400750]`
+  dan menunggu FIFO). Pemanggil tunggal: 0x34E159 di dalam `0x34E0E0` (D3DDevice_SetTile versi LTCG: eax = indeks, ecx = struktur tile; mencatat tabel bayangan di
+  `[pDevice(0x35FB48) + indeks*24 + 0x1AC0]`, lalu memanggil 0x3566DA, atau 0x3568C5 bila penunjuk tile NULL). Game memanggil 0x34E0E0 di 0x3D608 (alamat kembali 0x3D60D di stack).
+  Perbaikan: `sub_003566DA` ditambahkan di `src/game/gpu_tile.cpp` (eax=1, buang 7 argumen). Belum diuji di HP.
+  Alamat 0x35F190, 0x35F2C8, 0x360AAE, 0x12C000 di stack: 0x35F190/0x35F2C8/0x360AAE ada di bss D3D atau XGRPH (data), bukan alamat kembali (tebakan; belum diukur satu per satu).
+  Pola yang sama (fault_addr 0x1000032xx atau 0x10004xxxxx dari `[reg+offset]` GPU dengan basis NULL) masih mungkin muncul dari 0x3571B4 dan 0x356573 (belum terbukti terjangkau).
 - 2026-12-22 (Tahap 2, 0.1.1): crash SIGSEGV di boot.
   Log: `crash_2026-12-22_02-18-46_32018.log` (Pixel 7a, Android 17, v0.1.0): signal 11 code=2, fault_addr=0x100003214, thread guest 14, uptime 4 s,
   `hud_diag.log` berhenti di `frame=0 draws:` (belum ada gambar). Basis memori guest 0x100000000 (`sdk/runtime/kernel/memory.cpp`), jadi alamat guest 0x3214,

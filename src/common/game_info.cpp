@@ -81,8 +81,8 @@ const std::string& BootLanguage() {
 }  // namespace game
 
 const app::GameInfo app::kGame = {
-    .title = L"Burnout 3",
-    .short_title = L"Burnout 3",
+    .title = L"B3 Takedown",
+    .short_title = L"B3 Takedown",
     .name = L"Burnout 3",
     .log = "burnout3",
     .settings = "burnout3.toml",

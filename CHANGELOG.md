@@ -1,3 +1,9 @@
+## 0.1.2 (Beta, belum dirilis): ikon, nama, dan crash SetTile kedua
+- Crash `crash_2026-12-22_05-07-54_21548.log` (SIGSEGV, fault_addr 0x100003214 lagi, 6 detik): setelah `sub_003568C5` lolos, game memanggil implementasi SetTile sebenarnya `sub_003566DA`
+  (eax = indeks, 7 argumen stack, ret 0x1c). `src/game/gpu_tile.cpp` menggantinya dengan fungsi host yang mengembalikan 1.
+- Ikon aplikasi diganti logo neon Burnout 3 Takedown (adaptive icon: latar logo diburamkan, depan logo 70% tengah; ikon lama pra-API 26 bersudut membulat).
+- Nama aplikasi "Burnout 3" menjadi "B3 Takedown" (`app_name`, judul layar `GameScreen`, `title` dan `short_title` di `game_info.cpp`). `applicationId`, folder `PrdnID/Burnout3`, nama log dan file pengaturan tidak berubah.
+
 ## 0.1.1 (Beta, belum dirilis): Tahap 2, crash SIGSEGV di SetTile
 
 Perbaikan crash boot `crash_2026-12-22_02-18-46_32018.log` (SIGSEGV, fault_addr 0x100003214 = alamat guest 0x3214, thread guest 14, sekitar 4 detik setelah mulai).

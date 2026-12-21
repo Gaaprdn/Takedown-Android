@@ -51,7 +51,7 @@ final class GameScreen implements DialogHandle {
     private final float u;  // one reference unit in pixels
     private final Typeface bold, medium;
 
-    private CharSequence title = "Burnout 3";
+    private CharSequence title = "B3 Takedown";
     private CharSequence text = "";
     private boolean links = true;
     private CharSequence bannerTitle, bannerSub, bannerButton;

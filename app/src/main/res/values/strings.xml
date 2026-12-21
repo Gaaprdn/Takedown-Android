@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Burnout 3</string>
+    <string name="app_name" translatable="false">B3 Takedown</string>
     <string name="port_credit">Port by PrdnID</string>
     <string name="credits">Credits</string>
     <string name="credits_contributors">Contributor: Rangga Casper</string>

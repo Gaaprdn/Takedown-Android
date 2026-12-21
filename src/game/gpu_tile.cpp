@@ -8,6 +8,12 @@
 // mengalokasi memori contiguous lalu mengatur tile; miniport = pDevice + 0x1C28).
 // Kompresi tile adalah urusan pengendali memori konsol (lihat D3DDevice_SetTile di d3d8.cpp), jadi tidak ada yang perlu
 // dilakukan: kembalikan 1 dan buang dua argumen.
+//
+// 0.1.2: crash_2026-12-22_05-07-54_21548.log (fault sama, 0x100003214) setelah 0x3568C5 lolos. TERUKUR: alamat kembali 0x3566F3 =
+// `call 0x356982` di dalam 0x3566DA, implementasi SetTile yang sebenarnya: indeks tile di eax, 7 argumen di stack (`ret 0x1c`,
+// [ebp+8] = miniport), mengembalikan eax=1. Satu-satunya pemanggil 0x34E159 ada di 0x34E0E0 (D3DDevice_SetTile versi LTCG:
+// eax = indeks, ecx = penunjuk struktur tile), yang dipanggil game di 0x3D608. Pencatatan ke tabel bayangan
+// [pDevice + indeks*24 + 0x1AC0] dikerjakan 0x34E0E0 sendiri di memori guest (sebelum call), jadi tetap berjalan.
 #include <cstdint>
 
 #include "cpu/x86_context.h"
@@ -17,4 +23,9 @@
 X86_FUNC(sub_003568C5) {
     (void)base;
     kernel::Return(ctx, 1, 2);
+}
+
+X86_FUNC(sub_003566DA) {
+    (void)base;
+    kernel::Return(ctx, 1, 7);
 }
