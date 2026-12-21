@@ -1,9 +1,25 @@
 # Catatan bug dan riwayat (Burnout 3: Takedown)
 
 ## Status
-Versi 0.1.0 Beta, Tahap 0 selesai (konfigurasi/kode saja, BELUM dibuild, BELUM diuji di HP). Riwayat project dasar (FIFA Street 2) dan leluhurnya (NBA Street V3): `arsip/`.
+Versi 0.1.1 Beta. Tahap 0 dan 1 selesai, Tahap 2 berjalan: 0.1.1 memperbaiki crash SetTile (belum diuji di HP, lihat riwayat 2026-12-22). Riwayat project dasar (FIFA Street 2) dan leluhurnya (NBA Street V3): `arsip/`.
 
 ## Riwayat
+- 2026-12-22 (Tahap 2, 0.1.1): crash SIGSEGV di boot.
+  Log: `crash_2026-12-22_02-18-46_32018.log` (Pixel 7a, Android 17, v0.1.0): signal 11 code=2, fault_addr=0x100003214, thread guest 14, uptime 4 s,
+  `hud_diag.log` berhenti di `frame=0 draws:` (belum ada gambar). Basis memori guest 0x100000000 (`sdk/runtime/kernel/memory.cpp`), jadi alamat guest 0x3214,
+  di bawah image base 0x10000 (PROT_NONE).
+  TERUKUR di `default.xbe` (SHA-1 2b25b18c...): 0x3568DB di stack adalah alamat kembali dari `call 0x356982` di dalam `0x3568C5` (push ebp... ret 0x8).
+  `0x3568C5` mengambil `edi = [ebp+8]` (miniport), `esi = [edi]` (basis register GPU), lalu menulis register tile (`[esi+0x400750]`, `[esi+0x100300+i*4]`,
+  `[esi+0x400980+i*4]`) dan menunggu FIFO lewat `0x356982` yang menguji `[esi+0x3214]` bit 0x10. `esi` = 0 di host: `Direct3D_CreateDevice` mengosongkan CDevice
+  dan tidak ada GPU. Pemanggil: 0x356560 (loop 8 tile di init device) dan 0x3d59a (fungsi 0x3d501: alokasi contiguous, `XGSetTextureHeader`-like 0x360A7F,
+  SetTile; miniport = pDevice(0x35FB48) + 0x1C28). Alamat di stack 0x35D6D0 dan 0x35F2C8 ada di bss section D3D (data, bukan alamat kembali): daftar
+  "code addresses" di crash log hanya penyaring rentang (`native/crashlog.cpp:293`), jangan dibaca sebagai call chain.
+  Perbaikan: `src/game/gpu_tile.cpp` mengganti `sub_003568C5` dengan fungsi host (eax=1, buang 2 argumen). Tidak diuji (tidak ada NDK di sandbox); g++ -fsyntax-only lolos.
+  DUGAAN/belum diverifikasi: ada pembaca register GPU langsung lain di library D3D yang bisa crash berikutnya dengan pola fault_addr 0x1000032xx/0x10004xxxxx
+  (terlihat di 0x356573, 0x3571B4, 0x3571EA, 0x3571F3, 0x356985 dan 0x3570C0 dengan `[reg+0x3214]`, `[reg+0x400100]`, `[reg+0x100]`); belum ketahuan mana yang terjangkau.
+  Bila ada crash baru dengan pola itu, ukur fungsinya dengan cara yang sama (alamat kembali di stack, lalu `objdump` section D3D).
+  `t:\$u\contentmeta.xbx -> MISSING` di hud_diag: DUGAAN tidak berhubungan dengan crash ini.
+  Belum ada: crash_*_28975.log (SIGABRT 02:02:39, diperkirakan CreateDevice yang sudah ditangani ensure_symbols di Tahap 2).
 - 2026-12-21 (Tahap 0, 0.1.0):
   TERUKUR pada `default.xbe` yang diunggah: title 0x4541005B, nama sertifikat "Burnout 3", SHA-1 2b25b18c759f72386917b711291cf2fb79da5d5c,
   4.308.992 byte (SHA-1 sama dengan di ROADMAP). XDK 5849 mengikuti ROADMAP (tidak diperiksa ulang; parsing tabel library tidak dilanjutkan, Tahap 1 yang memakainya).

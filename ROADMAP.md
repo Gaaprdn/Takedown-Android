@@ -22,6 +22,7 @@ Selesai jika: APK jadi.
 
 ## Tahap 2: Boot
 - [~] Perbaiki crash awal dari `crash.log`: abort di `CreateDevice` karena alamat data D3D tidak ketemu; diisi lewat `ensure_symbols.py` (belum diuji di HP)
+- [~] Crash SIGSEGV 0x3214 di SetTile internal (0x3568C5) diganti fungsi host di `src/game/gpu_tile.cpp` (0.1.1, belum diuji di HP)
 - [ ] Baca file disc, buat dan muat save
 
 Selesai jika: sampai ke menu utama.

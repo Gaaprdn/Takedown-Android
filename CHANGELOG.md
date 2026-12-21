@@ -1,3 +1,9 @@
+## 0.1.1 (Beta, belum dirilis): Tahap 2, crash SIGSEGV di SetTile
+
+Perbaikan crash boot `crash_2026-12-22_02-18-46_32018.log` (SIGSEGV, fault_addr 0x100003214 = alamat guest 0x3214, thread guest 14, sekitar 4 detik setelah mulai).
+- `src/game/gpu_tile.cpp` (baru): `sub_003568C5` (SetTile internal library D3D, stdcall(miniport, indeks), ret 8) diganti fungsi host yang mengembalikan 1.
+  Fungsi asli menulis register tile NV2A lewat `[miniport]` (basis register GPU) yang di host selalu 0, sehingga `test [esi+0x3214],0x10` di 0x356985 jatuh ke halaman PROT_NONE.
+
 ## 0.1.0 (Beta, belum dirilis): Tahap 0, salinan project dari FIFA Street 2
 
 Project baru untuk Burnout 3: Takedown (USA), title 0x4541005B, XDK 5849, SHA-1 `2b25b18c759f72386917b711291cf2fb79da5d5c`.
