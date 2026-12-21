@@ -1,3 +1,5 @@
-# Daftar hapus untuk workflow ekstrak.yml: baris yang diawali "HAPUS: " dihapus otomatis saat burnout3.zip diekstrak.
-# Baris lain hanya catatan. Bila ekstrak.yml belum menjalankannya, hapus manual di GitHub.
-# Project baru (Burnout 3, 0.1.0): belum ada yang perlu dihapus.
+# Sisa project FIFA Street 2 yang harus dihapus dari repo Burnout 3.
+HAPUS: src/game/fifa_stub.cpp
+HAPUS: src/game/camera_widen.cpp
+HAPUS: app/src/main/java/Recomp/PrdnID/FifaStreet2
+HAPUS: app/src/main/java/Recomp/PrdnID/FifaStreet
