@@ -4,6 +4,8 @@
 Versi 0.1.1 Beta. Tahap 0 dan 1 selesai, Tahap 2 berjalan: 0.1.1 memperbaiki crash SetTile (belum diuji di HP, lihat riwayat 2026-12-22). Riwayat project dasar (FIFA Street 2) dan leluhurnya (NBA Street V3): `arsip/`.
 
 ## Riwayat
+- 2026-12-22 (0.1.3): BELUM diperbaiki: `crash_2026-12-22_05-57-10_8165.log` (v0.1.2, SIGSEGV code=2, fault_addr=sp+0x20, uptime 67 s, thread guest 14).
+  Dugaan: stack overflow akibat rekursi 4 fungsi host (frame berulang +0x732d8c, +0x733fd4, +0x7338e4, +0x733518). Nama fungsi butuh APK/libmain.so build itu.
 - 2026-12-22 (0.1.2): crash yang sama muncul lagi di jalur SetTile lain.
   Log: `crash_2026-12-22_05-07-54_21548.log`: SIGSEGV code=2, fault_addr=0x100003214, uptime 6 s, frames=2 (lebih jauh dari sebelumnya: 0.1.1 sudah lolos 0x3568C5).
   TERUKUR di `default.xbe`: alamat kembali 0x3566F3 di stack = `call 0x356982` (0x3566EE) di dalam `0x3566DA`; `0x3566DA` = implementasi SetTile asli

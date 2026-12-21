@@ -3,6 +3,7 @@
 #include "crashlog.h"
 
 #include <SDL3/SDL.h>
+#include <dlfcn.h>
 #include <fcntl.h>
 #include <signal.h>
 #include <sys/prctl.h>
@@ -226,6 +227,15 @@ void Modules(Out& o, const uintptr_t* addr, const char* const* tag, int n) {
             o.Hex(addr[i] - base);
             o.Put(' ');
             o.Str(perms);
+            Dl_info di{};  // offset dari awal libmain.so dan nama fungsi bila simbolnya ada
+            if (dladdr(reinterpret_cast<void*>(addr[i]), &di) && di.dli_fbase) {
+                o.Str(" lib+");
+                o.Hex(addr[i] - reinterpret_cast<uintptr_t>(di.dli_fbase));
+                if (di.dli_sname) {
+                    o.Put(' ');
+                    o.Str(di.dli_sname);
+                }
+            }
             o.Nl();
         }
     };

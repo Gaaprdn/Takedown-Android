@@ -1,3 +1,7 @@
+## 0.1.3 (Beta, belum dirilis): ikon baru, log crash lebih lengkap
+- Ikon diganti gambar dari pengguna.
+- Log crash menambah `lib+offset` dan nama fungsi per frame. Crash saat masuk game BELUM diperbaiki.
+
 ## 0.1.2 (Beta, belum dirilis): ikon, nama, dan crash SetTile kedua
 - Crash `crash_2026-12-22_05-07-54_21548.log` (SIGSEGV, fault_addr 0x100003214 lagi, 6 detik): setelah `sub_003568C5` lolos, game memanggil implementasi SetTile sebenarnya `sub_003566DA`
   (eax = indeks, 7 argumen stack, ret 0x1c). `src/game/gpu_tile.cpp` menggantinya dengan fungsi host yang mengembalikan 1.
