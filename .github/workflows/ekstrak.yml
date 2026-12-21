@@ -1,25 +1,36 @@
-# Mengekstrak street2.zip menjadi folder biasa di repo, menghapus path yang tercantum di HAPUS.txt, lalu menghapus zip-nya.
+# Mengekstrak semua .zip di root repo, menghapus zip-nya, lalu menghapus path yang tercantum di HAPUS.txt.
 # Format HAPUS.txt: satu path per baris, diawali "HAPUS: " (baris lain diabaikan). Path relatif ke root repo.
 name: ekstrak
 on:
   workflow_dispatch:
   push:
-    paths: [street2.zip]
+    paths: ['*.[zZ][iI][pP]']
 
 permissions:
   contents: write
+
+# satu run pada satu waktu, agar push tidak bertabrakan
+concurrency:
+  group: ekstrak-${{ github.ref }}
 
 jobs:
   ekstrak:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
       - name: Ekstrak, hapus, dan commit
         run: |
-          [ -f street2.zip ] || { echo "::error::street2.zip tidak ada"; exit 1; }
-          # .github dilewati: token workflow tidak boleh mengubah workflow
-          unzip -q -o street2.zip -x '.github/*'
-          rm street2.zip
+          shopt -s nullglob
+          zips=(*.[zZ][iI][pP])
+          if [ ${#zips[@]} -eq 0 ]; then echo "::notice::tidak ada file .zip"; exit 0; fi
+          for z in "${zips[@]}"; do
+            echo "mengekstrak: $z"
+            # .github dilewati: token workflow tidak boleh mengubah workflow
+            unzip -q -o "./$z" -x '.github/*'
+            rm -- "$z"
+          done
           if [ -f HAPUS.txt ]; then
             grep -E '^HAPUS: ' HAPUS.txt | sed -e 's/^HAPUS: //' -e 's/[[:space:]]*$//' | while IFS= read -r p; do
               p="${p%/}"
@@ -33,5 +44,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -f
-          git commit -m "Ekstrak street2.zip" || echo "tidak ada perubahan"
+          git commit -m "Ekstrak: ${zips[*]}" || echo "tidak ada perubahan"
           git push
