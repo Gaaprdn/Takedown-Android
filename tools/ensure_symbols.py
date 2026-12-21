@@ -7,7 +7,14 @@ import re, sys
 # alamat yang dicari tangan di default.xbe Burnout 3 (nilai 0 = tidak ada).
 # KOSONG sengaja (Tahap 0): alamat game lain tidak berlaku. Isi hanya dengan alamat yang TERUKUR di XBE Burnout 3
 # (SHA-1 2b25b18c759f72386917b711291cf2fb79da5d5c), mis. 'D3DDevice_BeginPush': '0x......', beserta bukti ukurnya (Tahap 1).
-OVERRIDES = {}
+OVERRIDES = {
+    # data D3D (LTCG, tidak terbaca otomatis), diukur dari disassembly
+    'D3D_DirtyFlags': '0x35FB50',            # or'd by SetStreamSource/SelectVertexShader
+    'D3D_RenderState': '0x35FB58',           # SetPixelShader mov edi; PSTextureModes di +136*4
+    'D3D_Streams': '0x35D2C0',               # SetStreamSource: [n*12], stride +0, buffer +8
+    'D3D_DeferredTextureState': '0x35D498',  # SetTextureState_TexCoordIndex [stage*128+0x35D508], tipe 28
+    'D3D_FvfShader': '0x35D1A8',             # SetVertexShader (FVF) dan init device
+}
 toml, names = sys.argv[1], sys.argv[2]
 want = {}
 for l in open(names, encoding='utf8'):

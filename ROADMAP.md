@@ -16,12 +16,12 @@ Selesai jika: tidak ada lagi alamat atau identitas FIFA yang dipakai build. Hasi
 - [x] Jalankan `xbe_symbols`, catat fungsi yang tidak ketemu (21 Des 2026, CI; daftar `missing` ada di log, dicek di Tahap 2)
 - [~] Isi `[abi]` 7 fungsi D3D (`tools/set_abi.py`, urutan argumen dibuktikan dari disassembly; lolos rekompilasi dan kompilasi di CI)
 - [x] Jalankan `xbe_recomp` sampai tanpa error (21 Des 2026, CI)
-- [ ] APK berhasil dibuat di GitHub Actions (gagal link karena sisa file FIFA; dihapus lewat `HAPUS.txt`, menunggu build ulang)
+- [x] APK berhasil dibuat di GitHub Actions (22 Des 2026)
 
 Selesai jika: APK jadi.
 
 ## Tahap 2: Boot
-- [ ] Perbaiki crash awal dari `crash.log`
+- [~] Perbaiki crash awal dari `crash.log`: abort di `CreateDevice` karena alamat data D3D tidak ketemu; diisi lewat `ensure_symbols.py` (belum diuji di HP)
 - [ ] Baca file disc, buat dan muat save
 
 Selesai jika: sampai ke menu utama.
