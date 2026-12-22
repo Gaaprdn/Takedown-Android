@@ -4,6 +4,7 @@
 Versi 0.1.1 Beta. Tahap 0 dan 1 selesai, Tahap 2 berjalan: 0.1.1 memperbaiki crash SetTile (belum diuji di HP, lihat riwayat 2026-12-22). Riwayat project dasar (FIFA Street 2) dan leluhurnya (NBA Street V3): `arsip/`.
 
 ## Riwayat
+- 2026-12-22 (0.1.8): 0.1.7 macet di LOADING setelah `skip movie D:\ovid\englis30.xmv` (hud_diag_080c27). Jangan sembunyikan file movie. Cara berikutnya: hook pemutar movie di default.xbe (butuh XBE).
 - 2026-12-22 (0.1.6): 0.1.5 sudah diuji: HUD benar, overlay hitam berkurang; adegan 3D masih terpotong diagonal dan tertarik. DUGAAN: pass layar penuh
   (baca render target 640x480) salah titik/UV. Ditambah log `quad:`; tunggu log dari HP.
 - 2026-12-22 (0.1.5): tampilan balapan rusak (v0.1.4). TERUKUR (hud_diag): k=0.800 aktif, m selalu 0. DUGAAN: squeeze itu merusak adegan 3D dan pass layar penuh.

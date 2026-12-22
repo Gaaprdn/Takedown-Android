@@ -16,7 +16,6 @@ namespace kernel {
 
 // the host may watch which files the title opens (src/game/match_state.cpp); weak, so the SDK still links alone
 __attribute__((weak)) void NoteFileOpen(const std::string& name);
-__attribute__((weak)) bool SkipFile(const std::string& name);  // Burnout 3: SKIP MOVIES, hudlog.cpp
 __attribute__((weak)) void NoteFileState(const std::string& name, int state);  // 0.2.0 Dev Fix: hudlog
 __attribute__((weak)) void NoteFileRead(const std::string& name, uint64_t pos, uint32_t len, uint32_t got);  // 0.2.0.devbug: hudlog
 // 0.6.9: the host may change what a read has just put in the guest's buffer (src/game/text_patch.cpp); weak too
@@ -346,10 +345,6 @@ KERNEL_EXPORT(190, NtCreateFile, 9) {
     std::string name = ObjectName(attrs, &root);
     if (NoteFileOpen) NoteFileOpen(name);
     Target t = Resolve(name, root);
-    if (SkipFile && SkipFile(name)) {
-        IoStatus(iosb, kObjectNameNotFound, 5);
-        return kObjectNameNotFound;
-    }
     if (NoteFileState) {
         std::error_code sec;
         NoteFileState(name, t.disc ? (t.entry ? 1 : 0) : t.host.empty() ? 2 : fs::exists(t.host, sec) ? 1 : 0);
@@ -458,10 +453,6 @@ KERNEL_EXPORT(202, NtOpenFile, 6) {
     std::string name = ObjectName(attrs, &root);
     if (NoteFileOpen) NoteFileOpen(name);
     Target t = Resolve(name, root);
-    if (SkipFile && SkipFile(name)) {
-        IoStatus(iosb, kObjectNameNotFound, 5);
-        return kObjectNameNotFound;
-    }
     if (NoteFileState) {
         std::error_code sec;
         NoteFileState(name, t.disc ? (t.entry ? 1 : 0) : t.host.empty() ? 2 : fs::exists(t.host, sec) ? 1 : 0);

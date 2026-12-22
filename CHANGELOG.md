@@ -1,3 +1,9 @@
+## 0.1.9 (Beta, belum dirilis): skip movie lewat pemutar game
+- `src/game/movie_skip.cpp`: movie `ovid` dihentikan dengan fungsi penghenti XMV game. Belum diuji di HP.
+
+## 0.1.8 (Beta, belum dirilis): batalkan skip movie
+- Cara 0.1.7 membuat game macet di LOADING; dihapus. SKIP MOVIES belum berfungsi.
+
 ## 0.1.7 (Beta, belum dirilis): skip movie
 - SKIP MOVIES berfungsi dan aktif secara bawaan: `ovid\\*.xmv` dilaporkan tidak ada. Belum diuji di HP.
 

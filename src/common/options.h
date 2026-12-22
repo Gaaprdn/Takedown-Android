@@ -63,7 +63,7 @@ struct Options {
     bool cheat_unlock_all = false;    // 0.2.7: developer mode only: every venue, kit, player and trick unlocked (src/game/unlock_all.cpp)
     bool cheat_no_traffic = false;    // no traffic cars, src/game/game.cpp
     bool cheat_drag_shift = false;    // the gears shift by themselves in drag races, from the next race
-    bool skip_movies = true;          // movie di ovid\ dilaporkan tidak ada (kernel::SkipFile, hudlog.cpp)
+    bool skip_movies = true;          // src/game/movie_skip.cpp
     bool gpu_log = false;             // GENERAL > GPU LOG (developer mode only), logs/gpu_diag.log (src/common/gpulog.h)
     bool perf_log = false;            // GENERAL > PERFORMANCE LOG (developer mode only): the perf:/perf2: lines in the log (src/d3d/d3d8.cpp)
     bool hud_skip = false;            // 0.2.6 developer test (not saved): the draws of the HUD layer are not sent to the GPU, to measure what the HUD costs
