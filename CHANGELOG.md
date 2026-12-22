@@ -1,3 +1,6 @@
+## 0.1.10 (Beta, belum dirilis): log tambahan untuk adegan 3D
+- `quad: pp` (present parameters) dan `quad: c58/c59`. Belum ada perbaikan tampilan.
+
 ## 0.1.9 (Beta, belum dirilis): skip movie lewat pemutar game
 - `src/game/movie_skip.cpp`: movie `ovid` dihentikan dengan fungsi penghenti XMV game. Belum diuji di HP.
 

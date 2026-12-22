@@ -302,6 +302,7 @@ float ZScale(const gpu::Surface& zs) {
 }
 
 float g_view_scale = 1.0f;
+uint32_t g_pp_raw[14] = {};  // [0.1.10] D3DPRESENT_PARAMETERS mentah, untuk log quad
 bool g_own_constants = false;  // D3DSCM_NORESERVEDCONSTANTS: c-38 and c-37 are the title's
 
 // c-38 and c-37 hold the viewport scale and offset, as D3D_GetViewportOffsetAndScale computes them
@@ -542,6 +543,7 @@ HLE_STDCALL(Direct3D_CreateDevice, 6) {
     std::lock_guard<std::recursive_mutex> lock(g_lock);
     uint32_t pp = a[4];  // D3DPRESENT_PARAMETERS
     PresentParams p = ReadPresentParams(pp);
+    for (int i = 0; i < 14; i++) g_pp_raw[i] = R32(pp + i * 4);
     LOGI("d3d: CreateDevice %ux%u format %X buffers %u depth %u format %X interval %X flags %X", p.width, p.height,
          p.format, p.count, p.auto_depth, p.depth_format, p.interval, R32(pp + kPpFlags));
     std::memset(HostPtr(kDevice), 0, XDK_CDevice_Size);
@@ -2003,6 +2005,15 @@ void DrawUp(uint32_t prim, uint32_t count, const void* vertices, uint32_t stride
         const auto now = std::chrono::steady_clock::now();
         if (now - window > std::chrono::seconds(5)) window = now, lines = 0;
         if (lines++ < 12) {
+            if (lines == 1) {  // [0.1.10] lebar, tinggi, format, buffer, multisample, ... ; lalu c58/c59 shader
+                std::string s;
+                char h[12];
+                for (uint32_t w : g_pp_raw) std::snprintf(h, sizeof h, " %X", w), s += h;
+                const auto& c = g_state.vsc;
+                hudlog::Line("quad: pp%s", s.c_str());
+                hudlog::Line("quad: c58 %.3f %.3f c59 %.3f %.3f ss=%.2f,%.2f own=%d", c[58][0], c[58][1], c[59][0], c[59][1],
+                             g_state.ss_offset_x, g_state.ss_offset_y, int(g_own_constants));
+            }
             const uint32_t t = g_state.textures[0];
             hudlog::Line("quad: prim=%u n=%u vs=%08X stride=%u tex=%08X fmt=%08X size=%08X rt=%08X rtsize=%08X vp=%u,%u,%u,%u", prim,
                          count, g_state.vs_handle, stride, R32(t + kResData), R32(t + kContainerFormat), R32(t + kContainerSize),
