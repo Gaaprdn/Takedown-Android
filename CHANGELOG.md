@@ -1,3 +1,9 @@
+## 0.1.7 (Beta, belum dirilis): skip movie
+- SKIP MOVIES berfungsi dan aktif secara bawaan: `ovid\\*.xmv` dilaporkan tidak ada. Belum diuji di HP.
+
+## 0.1.6 (Beta, belum dirilis): log diagnosis adegan 3D
+- hud_diag.log mencatat baris `quad:` (pass layar penuh). Belum ada perbaikan tampilan.
+
 ## 0.1.5 (Beta, belum dirilis): uji perbaikan tampilan balapan
 - Squeeze widescreen warisan FIFA dimatikan (`HudSqueezeFactor` = 1).
 

@@ -109,7 +109,7 @@ const app::GameInfo app::kGame = {
                 {"cheat_unlock_all", &game::Opt().cheat_unlock_all, nullptr},
                 {"cheat_drag_shift", &game::Opt().cheat_drag_shift, nullptr},
                 {"cheat_no_traffic", &game::Opt().cheat_no_traffic, nullptr},
-                {"skip_movies", &game::Opt().skip_movies, nullptr},
+                {"skip_intro", &game::Opt().skip_movies, nullptr},
                 // 0.2.1: hud_log is not read from burnout3.toml (it stays off). 0.2.6: gpu_log and perf_log come back, but only
                 // count while dev_mode is on (10 taps on "N Yoga P" in CREDITS); see GpuLogOn()/PerfLogOn() in options.h
                 {"dev_mode", &game::Opt().dev_mode, nullptr},

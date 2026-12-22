@@ -4,6 +4,8 @@
 Versi 0.1.1 Beta. Tahap 0 dan 1 selesai, Tahap 2 berjalan: 0.1.1 memperbaiki crash SetTile (belum diuji di HP, lihat riwayat 2026-12-22). Riwayat project dasar (FIFA Street 2) dan leluhurnya (NBA Street V3): `arsip/`.
 
 ## Riwayat
+- 2026-12-22 (0.1.6): 0.1.5 sudah diuji: HUD benar, overlay hitam berkurang; adegan 3D masih terpotong diagonal dan tertarik. DUGAAN: pass layar penuh
+  (baca render target 640x480) salah titik/UV. Ditambah log `quad:`; tunggu log dari HP.
 - 2026-12-22 (0.1.5): tampilan balapan rusak (v0.1.4). TERUKUR (hud_diag): k=0.800 aktif, m selalu 0. DUGAAN: squeeze itu merusak adegan 3D dan pass layar penuh.
   Belum diuji. Bila adegan terbalik di atas masih ada, periksa render target (refleksi/env map). Referensi widescreen: NFSU2 `src/game/widescreen.cpp` (skala x matriks proyeksi; alamat harus diukur ulang).
 - 2026-12-22 (0.1.4): stack overflow (`crash_..._8165.log`, `..._13764.log`). TERUKUR dari libmain.so: siklus Walk -> ApplyImmediateMethod -> EndPrimitive -> DrawUp

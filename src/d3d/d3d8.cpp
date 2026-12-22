@@ -1996,6 +1996,27 @@ void DrawUp(uint32_t prim, uint32_t count, const void* vertices, uint32_t stride
         }
     }
     g_state.streams[0] = {UpVertices(vertices, count * stride), stride};
+    // [0.1.6] HUD LOG quad: draw kecil yang membaca tekstur linear (pass layar penuh), maks. 12 baris tiap 5 detik
+    if (count <= 8 && g_state.textures[0] && R32(g_state.textures[0] + kContainerSize)) {
+        static std::chrono::steady_clock::time_point window{};
+        static int lines = 0;
+        const auto now = std::chrono::steady_clock::now();
+        if (now - window > std::chrono::seconds(5)) window = now, lines = 0;
+        if (lines++ < 12) {
+            const uint32_t t = g_state.textures[0];
+            hudlog::Line("quad: prim=%u n=%u vs=%08X stride=%u tex=%08X fmt=%08X size=%08X rt=%08X rtsize=%08X vp=%u,%u,%u,%u", prim,
+                         count, g_state.vs_handle, stride, R32(t + kResData), R32(t + kContainerFormat), R32(t + kContainerSize),
+                         g_state.rt.data, g_state.rt.size, g_state.viewport.x, g_state.viewport.y, g_state.viewport.w,
+                         g_state.viewport.h);
+            const uint8_t* b = static_cast<const uint8_t*>(vertices);
+            for (uint32_t v = 0; v < std::min(count, 4u); v++) {
+                float f[12] = {};
+                std::memcpy(f, b + v * stride, std::min<uint32_t>(stride, sizeof f));
+                hudlog::Line("quad:  v%u %.1f %.1f %.2f %.2f | %.2f %.2f %.2f %.2f | %.2f %.2f %.2f %.2f", v, f[0], f[1], f[2], f[3],
+                             f[4], f[5], f[6], f[7], f[8], f[9], f[10], f[11]);
+            }
+        }
+    }
     CountTarget(false, count);
     if (NoteGuestDraw && g_count_calls.load(std::memory_order_relaxed)) NoteGuestDraw(prim, count);
     NoteLayerTexture(prim, count);

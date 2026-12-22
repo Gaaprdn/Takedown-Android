@@ -332,6 +332,16 @@ void Tick(uint64_t frame) {
 
 namespace kernel {
 // files.cpp (SDK, weak): status tiap file yang dibuka game: 1 ada, 0 TIDAK ADA, 2 tanpa pemetaan
+bool SkipFile(const std::string& name) {
+    if (!game::Opt().skip_movies) return false;
+    std::string s = name;
+    for (char& c : s) c = c >= 'A' && c <= 'Z' ? char(c + 32) : c == '/' ? '\\' : c;
+    // hanya movie pembuka di ovid\; latar menu (tracks\_FEMain.xmv) tetap diputar
+    const bool skip = s.find("\\ovid\\") != std::string::npos && s.size() > 4 && s.compare(s.size() - 4, 4, ".xmv") == 0;
+    if (skip) hudlog::Once("skip movie %s", name.c_str());
+    return skip;
+}
+
 void NoteFileState(const std::string& name, int state) {
     static const char* const kText[] = {"MISSING", "found", "UNMAPPED"};
     hudlog::Once("open %s -> %s", name.c_str(), kText[state >= 0 && state <= 2 ? state : 2]);
